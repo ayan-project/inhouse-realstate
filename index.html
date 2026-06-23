@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>inHouse Real Estate - Premium Tirana Properties</title>
+    <title>VÉRASTE — Luxury Real Estate</title>
+    
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Playfair Display for Luxury Serif Vibe -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <!-- FontAwesome for Icons -->
+    <!-- Google Fonts: Inter & Cormorant Garamond (Premium Serif) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Premium Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <script>
@@ -17,392 +18,461 @@
                 extend: {
                     colors: {
                         gold: {
-                            50: '#FDFBF7',
-                            100: '#FAF4E8',
-                            200: '#F3E5C8',
-                            300: '#E7CFA1',
-                            400: '#D9B375',
-                            500: '#C59B27', // Luxury Accent Gold
-                            600: '#B0851F',
-                            700: '#906B1B',
-                            800: '#705217',
-                            900: '#543D13',
+                            100: '#F5E6C9',
+                            200: '#EAD196',
+                            300: '#E0C070',
+                            400: '#D4AF37', /* True Premium Champagne Gold */
+                            500: '#B08E20',
+                            600: '#8C6F15',
+                            700: '#68510C',
                         },
-                        charcoal: {
-                            50: '#F5F5F5',
-                            100: '#E9E9E9',
-                            200: '#D1D1D1',
-                            300: '#A9A9A9',
-                            400: '#7E7E7E',
-                            500: '#5C5C5C',
-                            600: '#434343',
-                            700: '#2E2E2E',
-                            800: '#1F1F1F',
-                            900: '#111111', // Deep Luxury Black
+                        obsidian: {
+                            50: '#F4F4F6',
+                            100: '#E9E9ED',
+                            800: '#18181C',
+                            900: '#0F0F12',
+                            950: '#060608', /* Deepest luxury void black */
                         }
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
                     }
                 }
             }
         }
     </script>
+    
     <style>
+        /* Smooth Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060608;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 3px;
+        }
+
         html {
             scroll-behavior: smooth;
         }
-        /* Custom scrollbar for premium touch */
-        ::-webkit-scrollbar {
-            width: 8px;
+
+        /* Ambient glowing effects */
+        .glow-orb {
+            filter: blur(130px);
+            opacity: 0.12;
+            pointer-events: none;
         }
-        ::-webkit-scrollbar-track {
-            background: #111111;
+
+        /* Custom Scroll Reveal Classes */
+        .reveal-node {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: all 0.95s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        ::-webkit-scrollbar-thumb {
-            background: #C59B27;
-            border-radius: 4px;
+        .reveal-node.revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
         }
-        .active-filter {
-            background-color: #C59B27 !important;
-            color: white !important;
+
+        .reveal-stagger-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-node.revealed .reveal-stagger-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Customized Luxury Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
+            border-radius: 2px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #D4AF37;
+            border: 2px solid #0F0F12;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.3);
+        }
+
+        /* Glassmorphic elements */
+        .glass-panel {
+            background: rgba(15, 15, 18, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        /* Custom select state control */
+        .custom-select-active .options-list {
+            opacity: 1 !important;
+            transform: translateY(0) scale(1) !important;
+            pointer-events: auto !important;
+        }
+        .custom-select-active .chevron-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Floating tooltips */
+        .concept-tooltip {
+            position: relative;
+        }
+        .concept-tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: #18181C;
+            color: #EAD196;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 4px 10px;
+            font-size: 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            z-index: 100;
+        }
+        .concept-tooltip:hover::after {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) scale(1);
         }
     </style>
 </head>
-<body class="bg-[#FAF9F5] text-charcoal-900 font-sans selection:bg-gold-200">
+<body class="bg-obsidian-950 text-white font-sans selection:bg-gold-400 selection:text-obsidian-950 overflow-x-hidden">
 
-<!-- Pitch Pitch Customizer Sticky Top Alert -->
-<div id="demo-banner" class="bg-gradient-to-r from-charcoal-900 via-gold-900 to-charcoal-900 text-white text-xs md:text-sm py-3 px-4 sticky top-0 z-50 shadow-md flex justify-between items-center border-b border-gold-600/30">
-    <div class="flex items-center gap-2 overflow-hidden">
-        <span class="bg-gold-500 text-charcoal-900 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider animate-pulse shrink-0">DEMO MODE</span>
-        <p class="truncate font-medium text-gold-100">
-            <span class="hidden md:inline">This is a custom-crafted demo built for </span><strong>inHouse Real Estate</strong>.
-        </p>
-    </div>
-    <div class="flex items-center gap-3 shrink-0">
-        <button onclick="openPitchModal()" class="bg-gold-500 hover:bg-gold-400 text-charcoal-900 px-3 py-1 rounded font-semibold text-xs transition duration-200 shadow-sm flex items-center gap-1">
-            <i class="fa-solid fa-wand-magic-sparkles"></i> Customize & Buy
-        </button>
-        <button onclick="document.getElementById('demo-banner').remove();" class="text-charcoal-300 hover:text-white text-sm" title="Dismiss Banner">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-    </div>
-</div>
 
-<!-- Header / Navigation -->
-<header class="bg-charcoal-900 text-white py-4 px-6 md:px-12 sticky top-[44px] md:top-[48px] z-40 shadow-lg border-b border-charcoal-800">
+<!-- Glass Navigation Header -->
+<header class="fixed top-0 left-0 w-full z-50 glass-panel border-b border-white/5 px-6 md:px-12 py-4">
     <div class="max-w-7xl mx-auto flex justify-between items-center">
-        <!-- Logo -->
-        <a href="#home" class="flex items-center gap-2 group">
-            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg transform transition group-hover:scale-105">
-                <i class="fa-solid fa-house-chimney text-charcoal-900 text-lg"></i>
+        <!-- Logo Brand -->
+        <a href="#home" class="flex items-center gap-2 group concept-tooltip" data-tooltip="Custom brand logo">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-gold-600 to-gold-400 flex items-center justify-center shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                <span class="font-serif font-bold text-obsidian-950 text-base">V</span>
             </div>
             <div>
-                <span class="text-xl font-serif font-bold tracking-tight text-white block">inHouse</span>
-                <span class="text-[9px] uppercase tracking-[0.25em] text-gold-400 block -mt-1 font-semibold">Real Estate</span>
+                <span class="text-lg font-serif font-bold tracking-widest text-white block">VÉRASTE</span>
+                <span class="text-[8px] uppercase tracking-[0.3em] text-gold-300 block -mt-1">Luxury Properties</span>
             </div>
         </a>
 
-        <!-- Desktop Links -->
-        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal-300">
-            <a href="#properties" class="hover:text-gold-400 transition" data-i18n="nav-properties">Properties</a>
-            <a href="#benefits" class="hover:text-gold-400 transition" data-i18n="nav-why-us">Why Us</a>
-            <a href="#calculator" class="hover:text-gold-400 transition" data-i18n="nav-calculator">Calculator</a>
-            <a href="#contact" class="hover:text-gold-400 transition" data-i18n="nav-contact">Contact</a>
+        <!-- Premium Menu Navigation links -->
+        <nav class="hidden md:flex items-center gap-10 text-xs uppercase tracking-widest font-semibold text-zinc-400">
+            <a href="#properties" class="hover:text-gold-300 transition-colors duration-300">Featured Portfolio</a>
+            <a href="#benefits" class="hover:text-gold-300 transition-colors duration-300">Our Pillars</a>
+            <a href="#calculator" class="hover:text-gold-300 transition-colors duration-300">Mortgage Planner</a>
+            <a href="#contact" class="hover:text-gold-300 transition-colors duration-300">Inquire</a>
         </nav>
 
-        <!-- CTAs & Language Switcher -->
-        <div class="flex items-center gap-4">
-            <!-- Language Buttons Toggle -->
-            <div class="flex bg-charcoal-800 p-1 rounded-md border border-charcoal-700">
-                <button onclick="toggleLang('en')" id="lang-btn-en" class="px-2.5 py-1 text-xs rounded font-bold transition duration-200 bg-gold-500 text-charcoal-900">EN</button>
-                <button onclick="toggleLang('al')" id="lang-btn-al" class="px-2.5 py-1 text-xs rounded font-bold transition duration-200 text-charcoal-400 hover:text-white">AL</button>
+        <!-- Functional controls & Quick toggle -->
+        <div class="flex items-center gap-6">
+            <!-- Glass Dual Language Toggle -->
+            <div class="relative bg-obsidian-900 border border-white/10 p-1 rounded-full flex">
+                <button id="lang-en" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 bg-gold-400 text-obsidian-950">EN</button>
+                <button id="lang-al" onclick="setLanguage('al')" class="px-3 py-1 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 text-zinc-400">AL</button>
             </div>
 
-            <!-- Instant Contact Button (WhatsApp CTA) -->
-            <a href="https://wa.me/355684007171" target="_blank" class="hidden sm:inline-flex bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 py-2 rounded-full font-bold text-xs items-center gap-2 shadow-md transition duration-200 hover:-translate-y-0.5">
-                <i class="fa-brands fa-whatsapp text-base"></i>
-                <span>WhatsApp</span>
+            <!-- Instant Social Routing -->
+            <a href="#" target="_blank" class="concept-tooltip text-zinc-400 hover:text-gold-400 text-lg transition-colors duration-300" data-tooltip="Instantly connects to your Instagram handle">
+                <i class="fa-brands fa-instagram"></i>
             </a>
-            
-            <!-- Mobile Menu Burger Button -->
-            <button onclick="toggleMobileMenu()" class="md:hidden text-2xl text-charcoal-200 hover:text-white transition">
-                <i class="fa-solid fa-bars" id="menu-icon"></i>
+
+            <!-- Mobile menu trigger -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-xl text-zinc-300 hover:text-white transition">
+                <i class="fa-solid fa-bars-staggered" id="menu-icon"></i>
             </button>
         </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden mt-4 pt-4 border-t border-charcoal-800 flex flex-col gap-3 pb-2 animate-fade-in">
-        <a href="#properties" onclick="toggleMobileMenu()" class="text-charcoal-300 hover:text-gold-400 text-sm py-2" data-i18n="nav-properties">Properties</a>
-        <a href="#benefits" onclick="toggleMobileMenu()" class="text-charcoal-300 hover:text-gold-400 text-sm py-2" data-i18n="nav-why-us">Why Us</a>
-        <a href="#calculator" onclick="toggleMobileMenu()" class="text-charcoal-300 hover:text-gold-400 text-sm py-2" data-i18n="nav-calculator">Calculator</a>
-        <a href="#contact" onclick="toggleMobileMenu()" class="text-charcoal-300 hover:text-gold-400 text-sm py-2" data-i18n="nav-contact">Contact</a>
-        <a href="https://wa.me/355684007171" target="_blank" class="bg-[#25D366] text-white py-2.5 rounded-lg font-bold text-center text-sm flex items-center justify-center gap-2 mt-2">
-            <i class="fa-brands fa-whatsapp text-lg"></i>
-            <span>Chat via WhatsApp (+355 68 400 7171)</span>
-        </a>
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" class="hidden md:hidden absolute left-0 top-full w-full bg-obsidian-950/98 border-b border-zinc-800/60 p-6 flex flex-col gap-4 animate-fade-in">
+        <a href="#properties" onclick="toggleMobileMenu()" class="text-sm font-semibold tracking-wider text-zinc-300 hover:text-gold-300">Featured Portfolio</a>
+        <a href="#benefits" onclick="toggleMobileMenu()" class="text-sm font-semibold tracking-wider text-zinc-300 hover:text-gold-300">Our Pillars</a>
+        <a href="#calculator" onclick="toggleMobileMenu()" class="text-sm font-semibold tracking-wider text-zinc-300 hover:text-gold-300">Mortgage Planner</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="text-sm font-semibold tracking-wider text-zinc-300 hover:text-gold-300">Direct Consultation</a>
     </div>
 </header>
 
-<!-- Hero Section -->
-<section id="home" class="relative bg-charcoal-900 text-white py-24 md:py-36 px-6 overflow-hidden">
-    <!-- Sophisticated Abstract Background Pattern -->
-    <div class="absolute inset-0 bg-cover bg-center opacity-25 mix-blend-overlay" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-900 via-charcoal-900/80 to-transparent"></div>
 
-    <div class="relative max-w-5xl mx-auto text-center z-10">
-        <!-- Instagram Link Tag -->
-        <a href="https://www.instagram.com/inhouse_real.estate/" target="_blank" class="inline-flex items-center gap-2 bg-charcoal-800/80 backdrop-blur-md border border-gold-500/30 rounded-full px-4 py-1.5 text-xs text-gold-300 hover:text-white hover:border-gold-400 transition duration-300 mb-6">
-            <i class="fa-brands fa-instagram text-sm text-[#E1306C]"></i>
-            <span data-i18n="hero-instagram-tag">@inhouse_real.estate on Instagram</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-        </a>
+<!-- Hero Section with Animated Atmospheric Orbs -->
+<section id="home" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-6 overflow-hidden">
+    <!-- Premium Image Overlay with Parallax style depth -->
+    <div class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-25 scale-105" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1920&q=80');"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/80 to-transparent"></div>
 
-        <!-- Premium Headings -->
-        <h1 class="text-4xl md:text-6xl font-serif font-bold leading-tight mb-6">
-            <span data-i18n="hero-title-main">Find Your Absolute Dream Home in</span> 
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500">Tirana</span>
+    <!-- Ambient glowing visual orbs -->
+    <div class="absolute -right-10 top-20 w-[450px] h-[450px] bg-gold-400/10 rounded-full glow-orb"></div>
+    <div class="absolute -left-20 bottom-10 w-[550px] h-[550px] bg-gold-600/10 rounded-full glow-orb"></div>
+
+    <div class="relative max-w-5xl mx-auto text-center z-10 flex flex-col items-center">
+        <!-- Social link floating badge -->
+        <div class="reveal-node inline-flex items-center gap-2 bg-obsidian-900/60 backdrop-blur-md border border-gold-400/20 rounded-full px-5 py-2 text-xs text-gold-200 mb-8 concept-tooltip" data-tooltip="Redirects users directly to your video walkthrough reels">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="hero-social-label">Follow our elite portfolio walkthroughs on Instagram</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-gold-400"></i>
+        </div>
+
+        <h1 class="reveal-node text-5xl md:text-8xl font-serif font-light tracking-wide leading-tight mb-8">
+            <span id="hero-title-1">Crafting Visions of</span><br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-100 via-gold-200 to-gold-400 italic font-normal" id="hero-title-2">Architectural Prestige</span>
         </h1>
-        
-        <p class="text-charcoal-300 max-w-2xl mx-auto text-base md:text-lg mb-10 leading-relaxed" data-i18n="hero-subtitle">
-            Premium apartments, exclusive villas, and luxury spaces carefully curated for discerning buyers and tenants in Albania’s most prestigious neighborhoods.
+
+        <p class="reveal-node text-zinc-400 max-w-2xl text-base md:text-xl font-light leading-relaxed mb-12" id="hero-subtitle">
+            A curated portfolio of ultra-luxury estates, exclusive residences, and breathtaking spaces in the country’s premier destinations.
         </p>
 
-        <!-- Quick Filters bar -->
-        <div class="max-w-4xl mx-auto bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-2xl border border-gold-300/20 text-charcoal-900 text-left">
+        <!-- Dynamic Filter Console with Custom UI Select Dropdowns -->
+        <div class="reveal-node w-full max-w-4xl bg-obsidian-900/90 backdrop-blur-xl rounded-2xl p-5 border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
-                <!-- Dropdown Location -->
-                <div>
-                    <label class="block text-[10px] uppercase tracking-wider font-bold text-charcoal-500 mb-1" data-i18n="filter-location-label">Neighborhood / Location</label>
-                    <div class="relative">
-                        <select id="filter-select-location" onchange="runFilters()" class="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg py-2.5 px-3 text-sm focus:outline-none focus:border-gold-500 appearance-none font-medium">
-                            <option value="all" data-i18n="filter-location-all">All Locations (Tirana)</option>
-                            <option value="Dry Lake">Dry Lake (Liqeni i Thatë)</option>
-                            <option value="Ali Demi">Ali Demi</option>
-                            <option value="Rolling Hills">Rolling Hills / Farka</option>
-                            <option value="Kamez">Kamez</option>
-                        </select>
-                        <i class="fa-solid fa-chevron-down absolute right-3 top-3.5 text-xs text-charcoal-400 pointer-events-none"></i>
+                
+                <!-- Custom Location Select Dropdown -->
+                <div class="relative custom-select" id="dropdown-location">
+                    <label class="block text-[9px] uppercase tracking-[0.2em] font-bold text-gold-400/80 text-left mb-1.5 pl-1" id="label-location">Location</label>
+                    <div onclick="toggleCustomSelect('dropdown-location')" class="flex justify-between items-center bg-obsidian-950 border border-white/5 rounded-xl px-4 py-3 text-sm font-medium cursor-pointer text-zinc-300 hover:border-gold-400/50 transition duration-300">
+                        <span class="selected-text truncate text-left">All Territories</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-gold-400 chevron-icon transition-transform duration-300"></i>
+                    </div>
+                    <!-- Options List -->
+                    <div class="options-list absolute top-[102%] left-0 right-0 bg-obsidian-950 border border-white/10 rounded-xl shadow-2xl opacity-0 scale-95 pointer-events-none transition-all duration-300 z-50 overflow-hidden">
+                        <div onclick="selectOption('dropdown-location', 'all', 'All Territories')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-gold-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">All Territories</div>
+                        <div onclick="selectOption('dropdown-location', 'lake', 'Dry Lake Area')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-gold-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">Dry Lake Area</div>
+                        <div onclick="selectOption('dropdown-location', 'hills', 'Rolling Hills')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-gold-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">Rolling Hills</div>
+                        <div onclick="selectOption('dropdown-location', 'coastal', 'Exclusive Coastal')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-gold-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">Exclusive Coastal</div>
                     </div>
                 </div>
 
-                <!-- Dropdown Type -->
-                <div>
-                    <label class="block text-[10px] uppercase tracking-wider font-bold text-charcoal-500 mb-1" data-i18n="filter-type-label">Property Type</label>
-                    <div class="relative">
-                        <select id="filter-select-type" onchange="runFilters()" class="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg py-2.5 px-3 text-sm focus:outline-none focus:border-gold-500 appearance-none font-medium">
-                            <option value="all" data-i18n="filter-type-all">All Types</option>
-                            <option value="Apartment" data-i18n="filter-type-apt">Apartments</option>
-                            <option value="Villa" data-i18n="filter-type-villa">Villas</option>
-                            <option value="Studio" data-i18n="filter-type-studio">Studio Apartments</option>
-                        </select>
-                        <i class="fa-solid fa-chevron-down absolute right-3 top-3.5 text-xs text-charcoal-400 pointer-events-none"></i>
+                <!-- Custom Property Type Select Dropdown -->
+                <div class="relative custom-select" id="dropdown-type">
+                    <label class="block text-[9px] uppercase tracking-[0.2em] font-bold text-gold-400/80 text-left mb-1.5 pl-1" id="label-type">Property Type</label>
+                    <div onclick="toggleCustomSelect('dropdown-type')" class="flex justify-between items-center bg-obsidian-950 border border-white/5 rounded-xl px-4 py-3 text-sm font-medium cursor-pointer text-zinc-300 hover:border-gold-400/50 transition duration-300">
+                        <span class="selected-text truncate text-left">All Architecture</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-gold-400 chevron-icon transition-transform duration-300"></i>
+                    </div>
+                    <!-- Options List -->
+                    <div class="options-list absolute top-[102%] left-0 right-0 bg-obsidian-950 border border-white/10 rounded-xl shadow-2xl opacity-0 scale-95 pointer-events-none transition-all duration-300 z-50 overflow-hidden">
+                        <div onclick="selectOption('dropdown-type', 'all', 'All Architecture')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-gold-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">All Architecture</div>
+                        <div onclick="selectOption('dropdown-type', 'Apartment', 'Modern Apartment')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-gold-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">Modern Apartment</div>
+                        <div onclick="selectOption('dropdown-type', 'Villa', 'Signature Villa')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-gold-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">Signature Villa</div>
+                        <div onclick="selectOption('dropdown-type', 'Penthouse', 'Skyline Penthouse')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-gold-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">Skyline Penthouse</div>
                     </div>
                 </div>
 
-                <!-- Dropdown Offer -->
-                <div>
-                    <label class="block text-[10px] uppercase tracking-wider font-bold text-charcoal-500 mb-1" data-i18n="filter-offer-label">Status</label>
-                    <div class="relative">
-                        <select id="filter-select-offer" onchange="runFilters()" class="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg py-2.5 px-3 text-sm focus:outline-none focus:border-gold-500 appearance-none font-medium">
-                            <option value="all" data-i18n="filter-offer-all">Rent & Sale</option>
-                            <option value="Sale" data-i18n="filter-offer-sale">For Sale (Në Shitje)</option>
-                            <option value="Rent" data-i18n="filter-offer-rent">For Rent (Me Qira)</option>
-                        </select>
-                        <i class="fa-solid fa-chevron-down absolute right-3 top-3.5 text-xs text-charcoal-400 pointer-events-none"></i>
+                <!-- Custom Status/Offer Select Dropdown -->
+                <div class="relative custom-select" id="dropdown-offer">
+                    <label class="block text-[9px] uppercase tracking-[0.2em] font-bold text-gold-400/80 text-left mb-1.5 pl-1" id="label-offer">Availability</label>
+                    <div onclick="toggleCustomSelect('dropdown-offer')" class="flex justify-between items-center bg-obsidian-950 border border-white/5 rounded-xl px-4 py-3 text-sm font-medium cursor-pointer text-zinc-300 hover:border-gold-400/50 transition duration-300">
+                        <span class="selected-text truncate text-left">Buy & Rent</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-gold-400 chevron-icon transition-transform duration-300"></i>
+                    </div>
+                    <!-- Options List -->
+                    <div class="options-list absolute top-[102%] left-0 right-0 bg-obsidian-950 border border-white/10 rounded-xl shadow-2xl opacity-0 scale-95 pointer-events-none transition-all duration-300 z-50 overflow-hidden">
+                        <div onclick="selectOption('dropdown-offer', 'all', 'Buy & Rent')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-gold-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">Buy & Rent</div>
+                        <div onclick="selectOption('dropdown-offer', 'Sale', 'For Acquisition')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-gold-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">For Acquisition</div>
+                        <div onclick="selectOption('dropdown-offer', 'Rent', 'For Tenancy')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-gold-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">For Tenancy</div>
                     </div>
                 </div>
 
-                <!-- Search Button -->
-                <div>
-                    <label class="hidden md:block text-[10px] uppercase tracking-wider font-bold text-transparent mb-1">Search</label>
-                    <button onclick="scrollToProperties()" class="w-full bg-gold-500 hover:bg-gold-600 text-charcoal-900 font-bold py-2.5 rounded-lg text-sm transition duration-200 shadow-md flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <span data-i18n="filter-btn">Explore Listings</span>
+                <!-- Submit Button -->
+                <div class="pt-5 md:pt-4">
+                    <button onclick="scrollToGrid()" class="w-full h-[46px] bg-gradient-to-r from-gold-300 to-gold-400 hover:from-gold-400 hover:to-gold-500 text-obsidian-950 font-bold rounded-xl text-xs uppercase tracking-widest shadow-lg transition-all duration-300 transform hover:scale-[1.03] active:scale-[0.98] flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-compass"></i>
+                        <span id="btn-discover">Discover</span>
                     </button>
                 </div>
+
             </div>
         </div>
     </div>
 </section>
 
-<!-- Trust Indicators & Quick Stats -->
-<section class="bg-white py-12 px-6 border-b border-charcoal-100">
-    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+
+<!-- Elite Portfolio Showcase Section -->
+<section id="properties" class="py-24 px-6 max-w-7xl mx-auto reveal-node">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
         <div>
-            <p class="text-3xl md:text-4xl font-serif font-bold text-gold-600">290+</p>
-            <p class="text-xs uppercase tracking-wider text-charcoal-500 mt-1 font-semibold" data-i18n="stat-properties">Active Listings</p>
+            <span class="text-gold-400 text-xs uppercase tracking-[0.25em] font-bold block mb-3" id="portfolio-subtitle">Curated Collection</span>
+            <h2 class="text-3xl md:text-5xl font-serif font-light text-white" id="portfolio-title">Architectural Wonders</h2>
         </div>
-        <div>
-            <p class="text-3xl md:text-4xl font-serif font-bold text-gold-600">24h</p>
-            <p class="text-xs uppercase tracking-wider text-charcoal-500 mt-1 font-semibold" data-i18n="stat-response">Average Response</p>
+
+        <!-- Custom Slide Filter Tabs -->
+        <div class="relative bg-obsidian-900 border border-white/5 p-1 rounded-full flex z-10 w-max self-start md:self-auto">
+            <!-- Sliding background pill -->
+            <div id="tab-pill" class="absolute top-1 bottom-1 left-1 bg-gold-400 rounded-full transition-all duration-500" style="width: 80px;"></div>
+            
+            <button onclick="setGridTab('all', this)" class="relative z-10 px-6 py-2 rounded-full text-xs font-bold tracking-wider text-obsidian-950 transition-colors duration-300 font-sans" id="tab-all">All</button>
+            <button onclick="setGridTab('Sale', this)" class="relative z-10 px-6 py-2 rounded-full text-xs font-bold tracking-wider text-zinc-400 hover:text-white transition-colors duration-300 font-sans" id="tab-buy">Buy</button>
+            <button onclick="setGridTab('Rent', this)" class="relative z-10 px-6 py-2 rounded-full text-xs font-bold tracking-wider text-zinc-400 hover:text-white transition-colors duration-300 font-sans" id="tab-rent">Rent</button>
         </div>
-        <div>
-            <p class="text-3xl md:text-4xl font-serif font-bold text-gold-600">100%</p>
-            <p class="text-xs uppercase tracking-wider text-charcoal-500 mt-1 font-semibold" data-i18n="stat-verified">Verified Portfolios</p>
-        </div>
-        <div>
-            <p class="text-3xl md:text-4xl font-serif font-bold text-gold-600">Tirana</p>
-            <p class="text-xs uppercase tracking-wider text-charcoal-500 mt-1 font-semibold" data-i18n="stat-market">Focus Capital</p>
-        </div>
+    </div>
+
+    <!-- Active Grid System -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" id="property-grid-container">
+        <!-- Listings will be injected here with rich layouts -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="no-listings" class="hidden text-center py-20 bg-obsidian-900/40 rounded-3xl border border-white/5 mt-10">
+        <i class="fa-regular fa-folder-closed text-gold-400/40 text-5xl mb-4"></i>
+        <h3 class="text-xl font-serif text-zinc-300 font-light mb-2" id="empty-title">No Listings Match</h3>
+        <p class="text-zinc-500 text-sm mb-6" id="empty-desc">Refine your filtration parameters above to view more premium developments.</p>
+        <button onclick="resetFiltersAndGrid()" class="px-6 py-2.5 rounded-full bg-gold-400/10 hover:bg-gold-400/20 text-gold-400 border border-gold-400/30 text-xs font-semibold uppercase tracking-wider transition-all duration-300">Reset Search</button>
     </div>
 </section>
 
-<!-- Premium Listings Grid -->
-<section id="properties" class="py-20 px-6 max-w-7xl mx-auto">
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
-        <div>
-            <h2 class="text-3xl md:text-4xl font-serif font-bold tracking-tight text-charcoal-900" data-i18n="properties-title">Featured Portfolios</h2>
-            <p class="text-charcoal-500 mt-2 max-w-lg" data-i18n="properties-subtitle">Exquisite architectural styles and supreme living comfort in premium Tirana districts.</p>
-        </div>
-        
-        <!-- Tabbed quick filter filters -->
-        <div class="flex bg-white border border-charcoal-200 rounded-xl p-1 shadow-sm shrink-0">
-            <button onclick="setTabFilter('all')" id="tab-all" class="px-4 py-2 text-xs md:text-sm rounded-lg font-bold transition duration-200 active-filter">All</button>
-            <button onclick="setTabFilter('Sale')" id="tab-sale" class="px-4 py-2 text-xs md:text-sm rounded-lg font-bold transition duration-200 text-charcoal-600 hover:text-gold-500" data-i18n="tab-sale">Buy</button>
-            <button onclick="setTabFilter('Rent')" id="tab-rent" class="px-4 py-2 text-xs md:text-sm rounded-lg font-bold transition duration-200 text-charcoal-600 hover:text-gold-500" data-i18n="tab-rent">Rent</button>
-        </div>
-    </div>
 
-    <!-- Listings Cards Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="properties-container">
-        <!-- Dynamically Rendered Via JS -->
-    </div>
+<!-- Pillars of Distinction (Benefits) -->
+<section id="benefits" class="relative py-24 bg-obsidian-900 overflow-hidden reveal-node">
+    <div class="absolute right-0 bottom-0 w-80 h-80 bg-gold-400/5 blur-[100px] rounded-full pointer-events-none"></div>
+    <div class="absolute left-0 top-0 w-80 h-80 bg-gold-600/5 blur-[100px] rounded-full pointer-events-none"></div>
 
-    <!-- Empty State for Filters -->
-    <div id="empty-listings-state" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-charcoal-200">
-        <i class="fa-regular fa-folder-open text-4xl text-charcoal-300 mb-3 block"></i>
-        <p class="font-serif text-lg text-charcoal-800" data-i18n="empty-properties-title">No matching properties found</p>
-        <p class="text-xs text-charcoal-500 mt-1" data-i18n="empty-properties-desc">Try resetting your search filters or contact us directly.</p>
-        <button onclick="resetFilters()" class="mt-4 inline-flex bg-gold-500 hover:bg-gold-600 text-charcoal-900 text-xs px-4 py-2 rounded-lg font-bold transition duration-200 shadow">
-            Reset Filters
-        </button>
-    </div>
-</section>
-
-<!-- Why inHouse Section (Also Doubles as a Pitch of how custom code increases conversions) -->
-<section id="benefits" class="bg-charcoal-900 text-white py-20 px-6 relative overflow-hidden">
-    <!-- Visual background decoration -->
-    <div class="absolute right-0 bottom-0 w-96 h-96 bg-gold-500/5 blur-[120px] rounded-full pointer-events-none"></div>
-    <div class="absolute left-0 top-0 w-96 h-96 bg-gold-500/5 blur-[120px] rounded-full pointer-events-none"></div>
-
-    <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-16">
-            <span class="text-gold-400 text-xs uppercase tracking-[0.25em] font-bold block mb-2" data-i18n="why-label">Premium Services</span>
-            <h2 class="text-3xl md:text-4xl font-serif font-bold text-white mb-4" data-i18n="why-title">Why Choose inHouse Real Estate</h2>
-            <p class="text-charcoal-400 max-w-xl mx-auto text-sm md:text-base" data-i18n="why-subtitle">Empowering property buyers and sellers with modern digital access, unparalleled local expertise, and friction-free communication.</p>
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-20">
+            <span class="text-gold-400 text-xs uppercase tracking-[0.25em] font-bold block mb-3" id="pillars-badge">Our Pillars</span>
+            <h2 class="text-3xl md:text-5xl font-serif font-light text-white" id="pillars-title">Elegance in Execution</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Feature 1 -->
-            <div class="bg-charcoal-800/50 backdrop-blur-sm border border-charcoal-800 p-8 rounded-2xl transition hover:border-gold-500/30 group">
-                <div class="w-12 h-12 bg-gold-500/10 rounded-xl flex items-center justify-center text-gold-400 text-xl mb-6 transition group-hover:scale-110">
-                    <i class="fa-solid fa-headset"></i>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <!-- Card 1 -->
+            <div class="reveal-stagger-item group bg-obsidian-950/50 hover:bg-obsidian-950 border border-white/5 hover:border-gold-400/30 p-10 rounded-3xl transition-all duration-500 shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-gold-400/5 flex items-center justify-center text-gold-400 text-xl border border-gold-400/20 mb-8 transition-all duration-500 group-hover:scale-110 group-hover:bg-gold-400 group-hover:text-obsidian-950 group-hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-semibold text-white mb-4" id="pillar1-title">Uncompromising Security</h3>
+                    <p class="text-zinc-400 text-sm font-light leading-relaxed mb-6" id="pillar1-desc">Your confidentiality and transactional sovereignty are guarded through every private treaty alignment.</p>
                 </div>
-                <h3 class="text-xl font-serif font-bold text-white mb-2" data-i18n="why-f1-title">Direct WhatsApp Connectivity</h3>
-                <p class="text-charcoal-400 text-sm leading-relaxed" data-i18n="why-f1-desc">Instant booking for viewings with our premier agents. Send direct listings straight to our expert advisors with one easy click.</p>
+                <span class="text-gold-400/20 text-5xl font-serif italic text-right block select-none">I</span>
             </div>
 
-            <!-- Feature 2 -->
-            <div class="bg-charcoal-800/50 backdrop-blur-sm border border-charcoal-800 p-8 rounded-2xl transition hover:border-gold-500/30 group">
-                <div class="w-12 h-12 bg-gold-500/10 rounded-xl flex items-center justify-center text-gold-400 text-xl mb-6 transition group-hover:scale-110">
-                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+            <!-- Card 2 -->
+            <div class="reveal-stagger-item group bg-obsidian-950/50 hover:bg-obsidian-950 border border-white/5 hover:border-gold-400/30 p-10 rounded-3xl transition-all duration-500 shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-gold-400/5 flex items-center justify-center text-gold-400 text-xl border border-gold-400/20 mb-8 transition-all duration-500 group-hover:scale-110 group-hover:bg-gold-400 group-hover:text-obsidian-950 group-hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-semibold text-white mb-4" id="pillar2-title">Elite Geolocation</h3>
+                    <p class="text-zinc-400 text-sm font-light leading-relaxed mb-6" id="pillar2-desc">Securing access to land and skyline footprints that represent high architectural and rental appreciation potential.</p>
                 </div>
-                <h3 class="text-xl font-serif font-bold text-white mb-2" data-i18n="why-f2-title">Curated Premium Listings</h3>
-                <p class="text-charcoal-400 text-sm leading-relaxed" data-i18n="why-f2-desc">We personally inspect and capture every single property to match standard premium guidelines, ensuring maximum transparency.</p>
+                <span class="text-gold-400/20 text-5xl font-serif italic text-right block select-none">II</span>
             </div>
 
-            <!-- Feature 3 -->
-            <div class="bg-charcoal-800/50 backdrop-blur-sm border border-charcoal-800 p-8 rounded-2xl transition hover:border-gold-500/30 group">
-                <div class="w-12 h-12 bg-gold-500/10 rounded-xl flex items-center justify-center text-gold-400 text-xl mb-6 transition group-hover:scale-110">
-                    <i class="fa-solid fa-calculator"></i>
+            <!-- Card 3 -->
+            <div class="reveal-stagger-item group bg-obsidian-950/50 hover:bg-obsidian-950 border border-white/5 hover:border-gold-400/30 p-10 rounded-3xl transition-all duration-500 shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-gold-400/5 flex items-center justify-center text-gold-400 text-xl border border-gold-400/20 mb-8 transition-all duration-500 group-hover:scale-110 group-hover:bg-gold-400 group-hover:text-obsidian-950 group-hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-semibold text-white mb-4" id="pillar3-title">Bespoke Conveyancing</h3>
+                    <p class="text-zinc-400 text-sm font-light leading-relaxed mb-6" id="pillar3-desc">Our advisors arrange every structural audit, custom valuation, and legal transition in absolute alignment with your schedule.</p>
                 </div>
-                <h3 class="text-xl font-serif font-bold text-white mb-2" data-i18n="why-f3-title">Instant Financial Estimations</h3>
-                <p class="text-charcoal-400 text-sm leading-relaxed" data-i18n="why-f3-desc">Our integrated calculations allow potential renters and premium investors to align budgets within seconds before initial property viewings.</p>
+                <span class="text-gold-400/20 text-5xl font-serif italic text-right block select-none">III</span>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Interactive Mortgage Calculator Section -->
-<section id="calculator" class="py-20 px-6 bg-[#F4F2EB]">
-    <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden border border-gold-300/10">
+
+<!-- Luxury Investment Mortgage Planner -->
+<section id="calculator" class="py-24 px-6 bg-obsidian-950 reveal-node">
+    <div class="max-w-5xl mx-auto bg-obsidian-900 rounded-3xl overflow-hidden border border-white/5 shadow-2xl relative">
+        <div class="absolute right-0 top-0 w-80 h-80 bg-gold-400/5 blur-[90px] rounded-full pointer-events-none"></div>
+
         <div class="grid grid-cols-1 md:grid-cols-2">
-            <!-- Calculator Inputs -->
-            <div class="p-8 md:p-12">
-                <span class="text-gold-600 text-xs uppercase tracking-wider font-bold block mb-2" data-i18n="calc-badge">Financial Planning</span>
-                <h2 class="text-3xl font-serif font-bold text-charcoal-900 mb-6" data-i18n="calc-title">Investment Calculator</h2>
-                
-                <div class="space-y-6">
-                    <!-- Home Value -->
+            <!-- Parameter Selection Panel -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/5">
+                <span class="text-gold-400 text-xs uppercase tracking-widest font-bold block mb-2" id="calc-badge">Financial Engineering</span>
+                <h2 class="text-3xl font-serif font-light text-white mb-8" id="calc-title">Bespoke Calculator</h2>
+
+                <div class="space-y-8">
+                    <!-- Valuation Slider -->
                     <div>
-                        <div class="flex justify-between text-sm mb-2 font-medium">
-                            <span class="text-charcoal-700" data-i18n="calc-price-label">Property Price</span>
-                            <span class="text-gold-600 font-bold" id="val-price-text">€132,600</span>
+                        <div class="flex justify-between items-center text-xs mb-3 font-semibold">
+                            <span class="text-zinc-400 uppercase tracking-wider" id="calc-label-valuation">Property Valuation</span>
+                            <span class="text-gold-400 text-sm font-bold" id="label-val-valuation">€150,000</span>
                         </div>
-                        <input type="range" id="calc-price" min="30000" max="1000000" step="5000" value="132600" oninput="calculateMortgage()" class="w-full accent-gold-500 h-2 bg-charcoal-100 rounded-lg cursor-pointer">
+                        <input type="range" id="input-valuation" min="50000" max="2500000" step="10000" value="350000" oninput="runFinancialModel()" class="accent-gold-400 bg-zinc-800">
                     </div>
 
-                    <!-- Down Payment -->
+                    <!-- Down Payment Percentage -->
                     <div>
-                        <div class="flex justify-between text-sm mb-2 font-medium">
-                            <span class="text-charcoal-700" data-i18n="calc-down-label">Down Payment (35%)</span>
-                            <span class="text-gold-600 font-bold" id="val-down-text">€46,410</span>
+                        <div class="flex justify-between items-center text-xs mb-3 font-semibold">
+                            <span class="text-zinc-400 uppercase tracking-wider" id="calc-label-equity">Allocated Equity</span>
+                            <span class="text-gold-400 text-sm font-bold" id="label-val-equity">20%</span>
                         </div>
-                        <input type="range" id="calc-down" min="10" max="80" step="5" value="35" oninput="calculateMortgage()" class="w-full accent-gold-500 h-2 bg-charcoal-100 rounded-lg cursor-pointer">
+                        <input type="range" id="input-equity" min="10" max="70" step="5" value="20" oninput="runFinancialModel()" class="accent-gold-400 bg-zinc-800">
                     </div>
 
-                    <!-- Interest Rate -->
+                    <!-- Amortization Length -->
                     <div>
-                        <div class="flex justify-between text-sm mb-2 font-medium">
-                            <span class="text-charcoal-700" data-i18n="calc-rate-label">Annual Interest Rate</span>
-                            <span class="text-gold-600 font-bold" id="val-rate-text">4.5%</span>
+                        <div class="flex justify-between items-center text-xs mb-3 font-semibold">
+                            <span class="text-zinc-400 uppercase tracking-wider" id="calc-label-term">Amortization Period</span>
+                            <span class="text-gold-400 text-sm font-bold" id="label-val-term">25 Years</span>
                         </div>
-                        <input type="range" id="calc-rate" min="1.0" max="10.0" step="0.1" value="4.5" oninput="calculateMortgage()" class="w-full accent-gold-500 h-2 bg-charcoal-100 rounded-lg cursor-pointer">
+                        <input type="range" id="input-term" min="5" max="30" step="5" value="25" oninput="runFinancialModel()" class="accent-gold-400 bg-zinc-800">
                     </div>
 
-                    <!-- Loan Term -->
+                    <!-- Interest Bracket -->
                     <div>
-                        <div class="flex justify-between text-sm mb-2 font-medium">
-                            <span class="text-charcoal-700" data-i18n="calc-term-label">Loan Duration</span>
-                            <span class="text-gold-600 font-bold" id="val-term-text">20 Years</span>
+                        <div class="flex justify-between items-center text-xs mb-3 font-semibold">
+                            <span class="text-zinc-400 uppercase tracking-wider" id="calc-label-rate">Interest Bracket</span>
+                            <span class="text-gold-400 text-sm font-bold" id="label-val-rate">3.8%</span>
                         </div>
-                        <input type="range" id="calc-term" min="5" max="30" step="5" value="20" oninput="calculateMortgage()" class="w-full accent-gold-500 h-2 bg-charcoal-100 rounded-lg cursor-pointer">
+                        <input type="range" id="input-rate" min="1.0" max="8.0" step="0.1" value="3.8" oninput="runFinancialModel()" class="accent-gold-400 bg-zinc-800">
                     </div>
                 </div>
             </div>
 
-            <!-- Calculator Results Presentation -->
-            <div class="bg-charcoal-900 text-white p-8 md:p-12 flex flex-col justify-between relative">
-                <div class="absolute right-0 top-0 w-48 h-48 bg-gold-500/10 blur-[60px] rounded-full"></div>
-                
+            <!-- Mathematical Modeling Output Screen -->
+            <div class="p-8 md:p-12 flex flex-col justify-between bg-obsidian-950/60 relative">
                 <div>
-                    <h3 class="text-lg font-serif font-semibold text-gold-300 mb-2" data-i18n="calc-est-title">Monthly Mortgage Estimate</h3>
-                    <p class="text-xs text-charcoal-400" data-i18n="calc-est-subtitle">Estimates for reference based on typical bank financing details in Albania.</p>
-                    
-                    <div class="my-10">
-                        <span class="text-5xl md:text-6xl font-serif font-bold text-gold-400" id="calc-monthly-val">€545</span>
-                        <span class="text-charcoal-300 text-sm block mt-2" data-i18n="calc-per-month">/ Per Month</span>
+                    <h3 class="text-sm uppercase tracking-wider text-zinc-400 font-semibold mb-2" id="calc-output-title">Amortized Monthly Expense</h3>
+                    <p class="text-zinc-500 text-xs" id="calc-output-subtitle">General advisory projection parameters for preliminary planning.</p>
+
+                    <div class="my-10 select-none">
+                        <span class="text-6xl md:text-7xl font-serif font-light text-gold-300 tracking-tight" id="calc-monthly">€1,452</span>
+                        <span class="text-zinc-500 text-sm tracking-widest block mt-2" id="calc-monthly-sub">/ Monthly Term</span>
                     </div>
 
-                    <div class="space-y-3 text-xs text-charcoal-300 border-t border-charcoal-850 pt-6">
-                        <div class="flex justify-between">
-                            <span data-i18n="calc-total-loan">Total Loan Principal:</span>
-                            <span class="font-semibold text-white" id="val-principal">€86,190</span>
+                    <!-- Breakdown table -->
+                    <div class="space-y-4 border-t border-white/5 pt-8 text-xs">
+                        <div class="flex justify-between items-center">
+                            <span class="text-zinc-400 uppercase tracking-wider font-semibold" id="calc-detail-principal">Base Loan Capital</span>
+                            <span class="font-bold text-white text-sm" id="calc-val-principal">€280,000</span>
                         </div>
-                        <div class="flex justify-between">
-                            <span data-i18n="calc-downpayment-val">Down Payment Total:</span>
-                            <span class="font-semibold text-white" id="val-downpayment-cash">€46,410</span>
+                        <div class="flex justify-between items-center">
+                            <span class="text-zinc-400 uppercase tracking-wider font-semibold" id="calc-detail-equity">Initial Deposit Value</span>
+                            <span class="font-bold text-white text-sm" id="calc-val-equity">€70,000</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="mt-8 pt-6 border-t border-charcoal-800">
-                    <button onclick="applyForPropertyWithFinance()" class="w-full bg-gold-500 hover:bg-gold-600 text-charcoal-900 font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider transition duration-200 shadow-md flex items-center justify-center gap-2">
+                <div class="mt-12">
+                    <button onclick="requestFinancialPreQualify()" class="w-full py-4 bg-gradient-to-r from-gold-300 to-gold-400 hover:from-gold-400 hover:to-gold-500 text-obsidian-950 font-bold rounded-xl text-xs uppercase tracking-widest transition-all duration-300 shadow-xl flex items-center justify-center gap-2 transform active:scale-95 hover:scale-[1.01]">
                         <i class="fa-solid fa-file-invoice-dollar"></i>
-                        <span data-i18n="calc-apply-btn">Pre-qualify / Apply Now</span>
+                        <span id="calc-btn-apply">Pre-Qualify Funding</span>
                     </button>
                 </div>
             </div>
@@ -410,791 +480,771 @@
     </div>
 </section>
 
-<!-- Direct Contact Section -->
-<section id="contact" class="py-20 px-6 max-w-7xl mx-auto">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+<!-- Bespoke Consultation Hub & Message Router -->
+<section id="contact" class="py-24 px-6 max-w-7xl mx-auto reveal-node">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
         
-        <!-- Contact Information Block -->
+        <!-- Interactive Information Sidebar -->
         <div class="lg:col-span-5 flex flex-col justify-between">
             <div>
-                <span class="text-gold-600 text-xs uppercase tracking-wider font-bold block mb-2" data-i18n="contact-badge">Immediate Consultation</span>
-                <h2 class="text-3xl md:text-4xl font-serif font-bold text-charcoal-900 mb-6" data-i18n="contact-title">Let’s Secure Your Next Property</h2>
-                <p class="text-charcoal-500 mb-8" data-i18n="contact-subtitle">
-                    Reach out instantly via WhatsApp, Email, or visit us in the heart of Tirana. We are dedicated to providing response times of under 2 hours.
+                <span class="text-gold-400 text-xs uppercase tracking-[0.25em] font-bold block mb-3" id="consult-badge">Consultation Booking</span>
+                <h2 class="text-3xl md:text-5xl font-serif font-light text-white mb-8 leading-tight" id="consult-title">Private Portfolio Alignment</h2>
+                <p class="text-zinc-400 font-light text-sm md:text-base leading-relaxed mb-10" id="consult-subtitle">
+                    Request custom portfolios, arrange secure asset viewing, or align structural valuations with senior advisors.
                 </p>
 
-                <!-- Contacts Details List -->
-                <div class="space-y-6">
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-gold-100 flex items-center justify-center text-gold-600 shrink-0">
-                            <i class="fa-solid fa-phone"></i>
+                <!-- High End Link Placeholders -->
+                <div class="space-y-8">
+                    <!-- WhatsApp -->
+                    <div class="flex items-start gap-4 group">
+                        <div class="w-10 h-10 rounded-xl bg-gold-400/5 border border-gold-400/20 text-gold-400 flex items-center justify-center transition-all duration-300 group-hover:bg-gold-400 group-hover:text-obsidian-950 shadow-md">
+                            <i class="fa-solid fa-phone-volume"></i>
                         </div>
                         <div>
-                            <p class="text-xs uppercase tracking-wider font-semibold text-charcoal-400" data-i18n="contact-call">Call or WhatsApp</p>
-                            <a href="tel:+355684007171" class="text-charcoal-900 font-semibold hover:text-gold-600 transition block mt-0.5">+355 68 400 7171</a>
-                            <a href="https://wa.me/355684007171" target="_blank" class="text-[#25D366] text-xs font-semibold hover:underline block mt-1">
-                                <i class="fa-brands fa-whatsapp"></i> Chat directly on WhatsApp
-                            </a>
+                            <span class="text-[9px] uppercase tracking-[0.2em] font-bold text-zinc-500 block mb-0.5">Instant Correspondence</span>
+                            <a href="#" target="_blank" class="concept-tooltip text-white font-medium hover:text-gold-300 transition-all duration-300" data-tooltip="Links to your private messaging channel">+000 00 000 000</a>
                         </div>
                     </div>
 
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-gold-100 flex items-center justify-center text-gold-600 shrink-0">
-                            <i class="fa-solid fa-envelope"></i>
+                    <!-- Email -->
+                    <div class="flex items-start gap-4 group">
+                        <div class="w-10 h-10 rounded-xl bg-gold-400/5 border border-gold-400/20 text-gold-400 flex items-center justify-center transition-all duration-300 group-hover:bg-gold-400 group-hover:text-obsidian-950 shadow-md">
+                            <i class="fa-regular fa-envelope"></i>
                         </div>
                         <div>
-                            <p class="text-xs uppercase tracking-wider font-semibold text-charcoal-400">Email Address</p>
-                            <a href="mailto:inhouserealestate.al@gmail.com" class="text-charcoal-900 font-semibold hover:text-gold-600 transition block mt-0.5">inhouserealestate.al@gmail.com</a>
+                            <span class="text-[9px] uppercase tracking-[0.2em] font-bold text-zinc-500 block mb-0.5">Secure Documentations</span>
+                            <a href="mailto:info@youragency.com" class="concept-tooltip text-white font-medium hover:text-gold-300 transition-all duration-300" data-tooltip="Directly links to your professional agency inbox">info@yourluxuryagency.com</a>
                         </div>
                     </div>
 
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-gold-100 flex items-center justify-center text-gold-600 shrink-0">
-                            <i class="fa-solid fa-location-dot"></i>
+                    <!-- Location -->
+                    <div class="flex items-start gap-4 group">
+                        <div class="w-10 h-10 rounded-xl bg-gold-400/5 border border-gold-400/20 text-gold-400 flex items-center justify-center transition-all duration-300 group-hover:bg-gold-400 group-hover:text-obsidian-950 shadow-md">
+                            <i class="fa-solid fa-hotel"></i>
                         </div>
                         <div>
-                            <p class="text-xs uppercase tracking-wider font-semibold text-charcoal-400">Headquarters</p>
-                            <p class="text-charcoal-900 font-semibold mt-0.5" data-i18n="contact-address">Rruga Hoxha Tahsin, Tiranë, Shqipëri</p>
+                            <span class="text-[9px] uppercase tracking-[0.2em] font-bold text-zinc-500 block mb-0.5">Private Quarters</span>
+                            <span class="text-white font-medium block">Tirana Business Center, Albania</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Client Instagram Showcase Pitch -->
-            <div class="mt-8 p-6 bg-gold-100/50 rounded-2xl border border-gold-200">
-                <p class="text-xs text-gold-900 leading-relaxed">
-                    <i class="fa-brands fa-instagram text-base text-pink-600 mr-1 align-middle"></i>
-                    <span data-i18n="contact-pitch">We actively upload premium walkthrough reels of new houses. Make sure you don't miss our daily stories!</span>
-                    <a href="https://www.instagram.com/inhouse_real.estate/" target="_blank" class="text-gold-600 font-bold hover:underline block mt-2">Follow @inhouse_real.estate →</a>
+            <!-- Conceptual Visual Hook -->
+            <div class="mt-12 p-6 bg-obsidian-900 border border-gold-400/15 rounded-2xl flex items-center gap-4">
+                <i class="fa-brands fa-instagram text-2xl text-rose-400"></i>
+                <p class="text-xs text-zinc-400 leading-relaxed font-light">
+                    <span id="contact-insta-hook">Follow us on social networks where we publish cinematic, premium video walksheets of every listings under management.</span>
                 </p>
             </div>
         </div>
 
-        <!-- Custom Interactive Mock WhatsApp Inquiry Creator -->
-        <div class="lg:col-span-7 bg-white p-8 rounded-3xl shadow-xl border border-charcoal-200/50">
-            <h3 class="text-xl font-serif font-bold text-charcoal-900 mb-2" data-i18n="form-title">Send Instant WhatsApp Inquiry</h3>
-            <p class="text-xs text-charcoal-500 mb-6" data-i18n="form-subtitle">Type your name and select preferences, and we will format a personalized lead message directly ready to send on WhatsApp.</p>
-            
-            <div class="space-y-4">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Fully Styled Direct Lead WhatsApp Generation Module -->
+        <div class="lg:col-span-7 bg-obsidian-900 border border-white/5 rounded-3xl p-8 md:p-10 shadow-2xl relative">
+            <h3 class="text-2xl font-serif font-light text-white mb-2" id="form-title">Format Secure Inquiry</h3>
+            <p class="text-zinc-400 text-xs font-light mb-8" id="form-desc">Completing your configuration details automatically structures a high-conversion transactional draft routed instantly to our desks.</p>
+
+            <div class="space-y-6 text-left">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label class="block text-xs font-semibold text-charcoal-700 mb-1" data-i18n="form-name">Your Full Name</label>
-                        <input type="text" id="form-field-name" placeholder="E.g. Aleksandër Hoxha" class="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg py-2.5 px-3 text-sm focus:outline-none focus:border-gold-500 font-medium">
+                        <label class="block text-[9px] uppercase tracking-[0.2em] font-bold text-zinc-400 mb-2 pl-1" id="form-label-name">Full Name</label>
+                        <input type="text" id="input-name" placeholder="E.g. Sterling Hunter" class="w-full bg-obsidian-950 border border-white/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-gold-400 text-white transition-all duration-300 font-medium">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-charcoal-700 mb-1" data-i18n="form-interest">I am looking to</label>
-                        <select id="form-field-action" class="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg py-2.5 px-3 text-sm focus:outline-none focus:border-gold-500 font-medium">
-                            <option value="Buy a luxury property" data-i18n="form-interest-buy">Buy a Premium Property</option>
-                            <option value="Rent a modern apartment" data-i18n="form-interest-rent">Rent a Modern Apartment</option>
-                            <option value="List my property for sale" data-i18n="form-interest-list">List my property for Sale/Rent</option>
-                        </select>
+                        <label class="block text-[9px] uppercase tracking-[0.2em] font-bold text-zinc-400 mb-2 pl-1" id="form-label-objective">Primary Alignment</label>
+                        <input type="text" id="input-objective" placeholder="E.g. Signature Villa Acquisition" class="w-full bg-obsidian-950 border border-white/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-gold-400 text-white transition-all duration-300 font-medium">
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-charcoal-700 mb-1" data-i18n="form-neighborhood">Preferred Neighborhood</label>
-                    <select id="form-field-location" class="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg py-2.5 px-3 text-sm focus:outline-none focus:border-gold-500 font-medium">
-                        <option value="Dry Lake (Liqeni i Thatë)">Dry Lake (Liqeni i Thatë)</option>
-                        <option value="Ali Demi">Ali Demi</option>
-                        <option value="Rolling Hills">Rolling Hills / Farka</option>
-                        <option value="Tirana Center">Tirana Center</option>
-                        <option value="Kamez">Kamez</option>
-                    </select>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-[0.2em] font-bold text-zinc-400 mb-2 pl-1" id="form-label-budget">Allocation Ceiling (Euro)</label>
+                        <input type="text" id="input-budget" placeholder="E.g. 500,000 €" class="w-full bg-obsidian-950 border border-white/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-gold-400 text-white transition-all duration-300 font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-[0.2em] font-bold text-zinc-400 mb-2 pl-1" id="form-label-neighborhood">Area Focus</label>
+                        <input type="text" id="input-neighborhood" placeholder="E.g. Dry Lake Zone" class="w-full bg-obsidian-950 border border-white/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-gold-400 text-white transition-all duration-300 font-medium">
+                    </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-charcoal-700 mb-1" data-i18n="form-budget">Approximate Budget (Euro)</label>
-                    <input type="text" id="form-field-budget" placeholder="E.g. 150,000 €" class="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg py-2.5 px-3 text-sm focus:outline-none focus:border-gold-500 font-medium">
+                    <label class="block text-[9px] uppercase tracking-[0.2em] font-bold text-zinc-400 mb-2 pl-1" id="form-label-details">Aesthetic Requirements</label>
+                    <textarea id="input-details" rows="3" placeholder="E.g. Private garden views, structural custom high-ceilings, wrap-around sunset loggias..." class="w-full bg-obsidian-950 border border-white/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-gold-400 text-white transition-all duration-300 font-medium"></textarea>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-charcoal-700 mb-1" data-i18n="form-msg">Specific Requirements</label>
-                    <textarea id="form-field-message" rows="3" placeholder="E.g. I need a balcony with a natural light layout..." class="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg py-2.5 px-3 text-sm focus:outline-none focus:border-gold-500 font-medium"></textarea>
-                </div>
-
-                <div class="pt-2">
-                    <button onclick="sendFormattedWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold py-3 px-4 rounded-xl text-sm transition duration-200 shadow-md flex items-center justify-center gap-2">
+                <div class="pt-4">
+                    <button onclick="transmitLeadToWhatsApp()" class="w-full h-14 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold rounded-xl text-xs uppercase tracking-widest shadow-xl transition-all duration-300 transform active:scale-95 flex items-center justify-center gap-3 concept-tooltip" data-tooltip="Compresses details and launches WhatsApp securely">
                         <i class="fa-brands fa-whatsapp text-lg"></i>
-                        <span data-i18n="form-submit">Send Message via WhatsApp</span>
+                        <span id="form-btn-submit">Dispatch Inquiry via WhatsApp</span>
                     </button>
-                    <p class="text-[10px] text-center text-charcoal-400 mt-2" data-i18n="form-secure">Forces click-to-chat instantly with inHouse Real Estate agents. Free & Secure.</p>
+                    <p class="text-[9px] text-center text-zinc-500 mt-3 tracking-wider font-medium" id="form-encryption">DIRECT DATA ROUTING TO YOUR ENCRYPTED INSTANT MOBILE WHATSAPP ENDPOINT.</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Luxury Footer -->
-<footer class="bg-charcoal-950 text-white pt-16 pb-8 border-t border-charcoal-900 px-6">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
+<!-- Luxury Minimalist Footer -->
+<footer class="bg-obsidian-950 text-white pt-20 pb-8 border-t border-white/5 px-6 relative z-10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
         
-        <!-- About & Brand info -->
-        <div class="md:col-span-4 space-y-4">
+        <!-- Brand Segment -->
+        <div class="md:col-span-5 space-y-6">
             <div class="flex items-center gap-2">
-                <div class="w-10 h-10 rounded-lg bg-gold-500 flex items-center justify-center shadow-lg">
-                    <i class="fa-solid fa-house-chimney text-charcoal-900 text-lg"></i>
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-gold-600 to-gold-400 flex items-center justify-center">
+                    <span class="font-serif font-bold text-obsidian-950 text-sm">V</span>
                 </div>
                 <div>
-                    <span class="text-xl font-serif font-bold text-white block">inHouse</span>
-                    <span class="text-[9px] uppercase tracking-[0.25em] text-gold-400 block -mt-1 font-semibold">Real Estate</span>
+                    <span class="text-base font-serif font-bold tracking-widest text-white block">VÉRASTE</span>
+                    <span class="text-[8px] uppercase tracking-[0.3em] text-gold-300 block -mt-1">Luxury Properties</span>
                 </div>
             </div>
-            <p class="text-charcoal-400 text-xs leading-relaxed" data-i18n="footer-desc">
-                Serving home-buyers, investors, and premier renters across Tirana's elite properties with dedicated services and local insights.
+            <p class="text-zinc-500 text-xs font-light leading-relaxed max-w-sm" id="footer-desc">
+                Servicing sovereign real estate acquisitions, luxury tenancy requirements, and architectural investment alignings with confidentiality.
             </p>
-            <div class="flex items-center gap-3 pt-2">
-                <a href="https://www.instagram.com/inhouse_real.estate/" target="_blank" class="w-8 h-8 rounded-full bg-charcoal-900 hover:bg-gold-500 hover:text-charcoal-900 flex items-center justify-center text-charcoal-300 transition duration-200">
-                    <i class="fa-brands fa-instagram"></i>
-                </a>
-                <a href="tel:+355684007171" class="w-8 h-8 rounded-full bg-charcoal-900 hover:bg-gold-500 hover:text-charcoal-900 flex items-center justify-center text-charcoal-300 transition duration-200">
-                    <i class="fa-solid fa-phone"></i>
-                </a>
-                <a href="mailto:inhouserealestate.al@gmail.com" class="w-8 h-8 rounded-full bg-charcoal-900 hover:bg-gold-500 hover:text-charcoal-900 flex items-center justify-center text-charcoal-300 transition duration-200">
-                    <i class="fa-regular fa-envelope"></i>
-                </a>
+        </div>
+
+        <!-- Sitemap Quick Routing -->
+        <div class="md:col-span-4 space-y-4">
+            <h4 class="text-xs uppercase tracking-[0.2em] font-bold text-gold-400" id="footer-links-title">Operational Map</h4>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs text-zinc-400 font-medium">
+                <a href="#properties" class="hover:text-white transition duration-300">Active Portfolios</a>
+                <a href="#benefits" class="hover:text-white transition duration-300">Pillars</a>
+                <a href="#calculator" class="hover:text-white transition duration-300">Mortgage Tools</a>
+                <a href="#contact" class="hover:text-white transition duration-300">Private Booking</a>
             </div>
         </div>
 
-        <!-- Sitemap Quick Links -->
-        <div class="md:col-span-4 space-y-4">
-            <h4 class="text-xs uppercase tracking-wider font-bold text-gold-400" data-i18n="footer-links-title">Quick Navigation</h4>
-            <div class="grid grid-cols-2 gap-2 text-xs text-charcoal-400">
-                <a href="#properties" class="hover:text-white transition">Featured Portfolios</a>
-                <a href="#benefits" class="hover:text-white transition">Why inHouse</a>
-                <a href="#calculator" class="hover:text-white transition">Mortgage Tools</a>
-                <a href="#contact" class="hover:text-white transition">Request Valuation</a>
-                <a href="https://wa.me/355684007171" target="_blank" class="hover:text-white transition">Agent Chat</a>
-                <a href="https://www.instagram.com/inhouse_real.estate/" target="_blank" class="hover:text-white transition">Latest Reels</a>
-            </div>
-        </div>
-
-        <!-- Local Presence -->
-        <div class="md:col-span-4 space-y-4">
-            <h4 class="text-xs uppercase tracking-wider font-bold text-gold-400">Tirana Office</h4>
-            <p class="text-xs text-charcoal-400 leading-relaxed" data-i18n="footer-office-desc">
-                Our main office is situated near the dynamic Pazari i Ri / Hoxha Tahsin avenue. Come over for coffee to align on investment strategies.
+        <!-- Professional Office Hours -->
+        <div class="md:col-span-3 space-y-4">
+            <h4 class="text-xs uppercase tracking-[0.2em] font-bold text-gold-400" id="footer-hours-title">Client Access</h4>
+            <p class="text-xs text-zinc-400 font-light leading-relaxed mb-2" id="footer-hours-desc">
+                Consultancy operations are open during standard peak cycles for scheduling private physical inspections.
             </p>
-            <p class="text-xs text-gold-300 font-medium">
-                <i class="fa-solid fa-clock mr-1"></i> Mon - Sat: 09:00 - 19:00
+            <p class="text-xs text-gold-300 font-semibold tracking-wider">
+                <i class="fa-solid fa-clock mr-1.5 text-gold-400 animate-pulse"></i> Mon - Sat: 09:00 - 19:00
             </p>
         </div>
     </div>
 
-    <!-- Copyright Bar -->
-    <div class="max-w-7xl mx-auto border-t border-charcoal-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-charcoal-500">
-        <p>© 2026 inHouse Real Estate Albania. All rights reserved.</p>
-        <p class="flex items-center gap-1">
-            <span>Crafted by</span>
-            <span class="text-gold-400 font-semibold hover:underline cursor-pointer" onclick="openPitchModal()">Your Web Partner</span>
+    <!-- Legal Segment -->
+    <div class="max-w-7xl mx-auto border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-zinc-500 tracking-wider">
+        <p>&copy; 2026 VÉRASTE Luxury Real Estate. All proprietary concepts reserved.</p>
+        <p class="flex items-center gap-1.5 uppercase font-bold text-zinc-400">
+            <span>Engineering partner</span>
+            <i class="fa-solid fa-circle-nodes text-gold-400 animate-spin" style="animation-duration: 4s;"></i>
+            <span class="text-gold-400 select-none">Web Architecture Team</span>
         </p>
     </div>
 </footer>
 
-<!-- The Pitch Proposal Customizer Floating Trigger and Modal -->
-<div id="pitch-modal" class="fixed inset-0 z-50 bg-charcoal-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-white text-charcoal-900 max-w-lg w-full rounded-2xl shadow-2xl border border-gold-300 overflow-hidden transform scale-95 transition-all duration-300 relative">
-        
-        <!-- Gradient Header -->
-        <div class="bg-gradient-to-r from-charcoal-900 to-gold-900 text-white p-6 relative">
-            <button onclick="closePitchModal()" class="absolute right-4 top-4 text-charcoal-300 hover:text-white text-lg">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <span class="bg-gold-500 text-charcoal-900 font-bold px-2.5 py-0.5 rounded text-[10px] tracking-wider uppercase block w-max mb-1">PROPOSAL OVERVIEW</span>
-            <h3 class="text-xl font-serif font-bold text-white">Make This Website Yours!</h3>
-            <p class="text-xs text-charcoal-300 mt-1">Ready to convert Instagram views into real registered leads?</p>
-        </div>
-
-        <div class="p-6 space-y-4">
-            <p class="text-sm text-charcoal-600 leading-relaxed">
-                Dear **inHouse Real Estate team**, this live platform was custom-crafted to demonstrate how a blazing-fast, dual-language website can immediately boost your customer trust and capture premium leads.
-            </p>
-
-            <div class="bg-charcoal-50 p-4 rounded-xl border border-charcoal-200">
-                <h4 class="text-xs uppercase tracking-wider font-bold text-charcoal-700 mb-2">What is included in your website:</h4>
-                <ul class="text-xs text-charcoal-600 space-y-1.5 list-disc list-inside">
-                    <li>Dynamic Property Listings with Instant filters.</li>
-                    <li>Dual-language translation engine (English & Albanian).</li>
-                    <li>Highly optimized mobile layouts (essential for Instagram clients).</li>
-                    <li>Direct Click-to-WhatsApp Lead routing.</li>
-                    <li>Premium hosting configuration (Domain set up in 24 hours).</li>
-                </ul>
-            </div>
-
-            <!-- Custom message field they can use to reply to you -->
-            <div>
-                <label class="block text-xs font-semibold text-charcoal-700 mb-1">Custom Message for Developer</label>
-                <textarea id="proposal-custom-msg" rows="3" class="w-full bg-charcoal-50 border border-charcoal-200 rounded-lg p-2.5 text-xs focus:outline-none focus:border-gold-500 font-medium">Hi! I saw the inHouse demo website you made. I really like it and want to talk about customized details...</textarea>
-            </div>
-
-            <div class="pt-2 grid grid-cols-2 gap-3">
-                <button onclick="closePitchModal()" class="bg-charcoal-100 hover:bg-charcoal-200 text-charcoal-700 font-bold text-xs py-3 rounded-xl transition duration-200">
-                    Keep Browsing
-                </button>
-                <button onclick="submitClientInterest()" class="bg-gold-500 hover:bg-gold-600 text-charcoal-900 font-bold text-xs py-3 rounded-xl transition duration-200 shadow-md flex items-center justify-center gap-1.5">
-                    <i class="fa-solid fa-paper-plane"></i> Let's Discuss!
-                </button>
-            </div>
-        </div>
+<!-- Luxury Custom Toast Notifications -->
+<div id="lux-toast" class="fixed bottom-6 right-6 z-50 glass-panel text-white border border-gold-400/40 px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-3.5 transition-all duration-500 transform translate-y-32 opacity-0">
+    <div class="w-7 h-7 rounded-full bg-gold-400/10 flex items-center justify-center border border-gold-400/40">
+        <i class="fa-solid fa-circle-check text-gold-400 text-sm"></i>
     </div>
+    <span id="lux-toast-msg" class="text-xs font-semibold tracking-wider">Project values aligned!</span>
 </div>
 
+
 <script>
-    // Dictionary Database for Live English/Albanian Multi-lingual Translation
-    const translations = {
+    // Complete Bilingual Multi-market Translation Engine
+    const library = {
         en: {
-            "nav-properties": "Properties",
-            "nav-why-us": "Why Us",
-            "nav-calculator": "Calculator",
-            "nav-contact": "Contact",
-            "hero-instagram-tag": "@inhouse_real.estate on Instagram",
-            "hero-title-main": "Find Your Absolute Dream Home in",
-            "hero-subtitle": "Premium apartments, exclusive villas, and luxury spaces carefully curated for discerning buyers and tenants in Albania’s most prestigious neighborhoods.",
-            "filter-location-label": "Neighborhood / Location",
-            "filter-location-all": "All Locations (Tirana)",
-            "filter-type-label": "Property Type",
-            "filter-type-all": "All Types",
-            "filter-type-apt": "Apartments",
-            "filter-type-villa": "Villas",
-            "filter-type-studio": "Studio Apartments",
-            "filter-offer-label": "Status",
-            "filter-offer-all": "Rent & Sale",
-            "filter-offer-sale": "For Sale (Në Shitje)",
-            "filter-offer-rent": "For Rent (Me Qira)",
-            "filter-btn": "Explore Listings",
-            "stat-properties": "Active Listings",
-            "stat-response": "Average Response",
-            "stat-verified": "Verified Portfolios",
-            "stat-market": "Focus Capital",
-            "properties-title": "Featured Portfolios",
-            "properties-subtitle": "Exquisite architectural styles and supreme living comfort in premium Tirana districts.",
-            "tab-sale": "Buy",
+            "hero-social-label": "Follow our elite portfolio walkthroughs on Instagram",
+            "hero-title-1": "Crafting Visions of",
+            "hero-title-2": "Architectural Prestige",
+            "hero-subtitle": "A curated portfolio of ultra-luxury estates, exclusive residences, and breathtaking spaces in the country’s premier destinations.",
+            "label-location": "Location",
+            "label-type": "Property Type",
+            "label-offer": "Availability",
+            "btn-discover": "Discover",
+            "portfolio-subtitle": "Curated Collection",
+            "portfolio-title": "Architectural Wonders",
+            "tab-all": "All",
+            "tab-buy": "Buy",
             "tab-rent": "Rent",
-            "empty-properties-title": "No matching properties found",
-            "empty-properties-desc": "Try resetting your search filters or contact us directly.",
-            "why-label": "Premium Services",
-            "why-title": "Why Choose inHouse Real Estate",
-            "why-subtitle": "Empowering property buyers and sellers with modern digital access, unparalleled local expertise, and friction-free communication.",
-            "why-f1-title": "Direct WhatsApp Connectivity",
-            "why-f1-desc": "Instant booking for viewings with our premier agents. Send direct listings straight to our expert advisors with one easy click.",
-            "why-f2-title": "Curated Premium Listings",
-            "why-f2-desc": "We personally inspect and capture every single property to match standard premium guidelines, ensuring maximum transparency.",
-            "why-f3-title": "Instant Financial Estimations",
-            "why-f3-desc": "Our integrated calculations allow potential renters and premium investors to align budgets within seconds before initial property viewings.",
-            "calc-badge": "Financial Planning",
-            "calc-title": "Investment Calculator",
-            "calc-price-label": "Property Price",
-            "calc-down-label": "Down Payment",
-            "calc-rate-label": "Annual Interest Rate",
-            "calc-term-label": "Loan Duration",
-            "calc-est-title": "Monthly Mortgage Estimate",
-            "calc-est-subtitle": "Estimates for reference based on typical bank financing details in Albania.",
-            "calc-per-month": "/ Per Month",
-            "calc-total-loan": "Total Loan Principal:",
-            "calc-downpayment-val": "Down Payment Total:",
-            "calc-apply-btn": "Pre-qualify / Apply Now",
-            "contact-badge": "Immediate Consultation",
-            "contact-title": "Let’s Secure Your Next Property",
-            "contact-subtitle": "Reach out instantly via WhatsApp, Email, or visit us in the heart of Tirana. We are dedicated to providing response times of under 2 hours.",
-            "contact-call": "Call or WhatsApp",
-            "contact-address": "Rruga Hoxha Tahsin, Tiranë, Shqipëri",
-            "contact-pitch": "We actively upload premium walkthrough reels of new houses. Make sure you don't miss our daily stories!",
-            "form-title": "Send Instant WhatsApp Inquiry",
-            "form-subtitle": "Type your name and select preferences, and we will format a personalized lead message directly ready to send on WhatsApp.",
-            "form-name": "Your Full Name",
-            "form-interest": "I am looking to",
-            "form-interest-buy": "Buy a Premium Property",
-            "form-interest-rent": "Rent a Modern Apartment",
-            "form-interest-list": "List my property for Sale/Rent",
-            "form-neighborhood": "Preferred Neighborhood",
-            "form-budget": "Approximate Budget (Euro)",
-            "form-msg": "Specific Requirements",
-            "form-submit": "Send Message via WhatsApp",
-            "form-secure": "Forces click-to-chat instantly with inHouse Real Estate agents. Free & Secure.",
-            "footer-desc": "Serving home-buyers, investors, and premier renters across Tirana's elite properties with dedicated services and local insights.",
-            "footer-links-title": "Quick Navigation",
-            "footer-office-desc": "Our main office is situated near the dynamic Pazari i Ri / Hoxha Tahsin avenue. Come over for coffee to align on investment strategies."
+            "empty-title": "No Listings Match",
+            "empty-desc": "Refine your filtration parameters above to view more premium developments.",
+            "pillars-badge": "Our Pillars",
+            "pillars-title": "Elegance in Execution",
+            "pillar1-title": "Uncompromising Security",
+            "pillar1-desc": "Your confidentiality and transactional sovereignty are guarded through every private treaty alignment.",
+            "pillar2-title": "Elite Geolocation",
+            "pillar2-desc": "Securing access to land and skyline footprints that represent high architectural and rental appreciation potential.",
+            "pillar3-title": "Bespoke Conveyancing",
+            "pillar3-desc": "Our advisors arrange every structural audit, custom valuation, and legal transition in absolute alignment with your schedule.",
+            "calc-badge": "Financial Engineering",
+            "calc-title": "Bespoke Calculator",
+            "calc-label-valuation": "Property Valuation",
+            "calc-label-equity": "Allocated Equity",
+            "calc-label-term": "Amortization Period",
+            "calc-label-rate": "Interest Bracket",
+            "calc-output-title": "Amortized Monthly Expense",
+            "calc-output-subtitle": "General advisory projection parameters for preliminary planning.",
+            "calc-monthly-sub": "/ Monthly Term",
+            "calc-detail-principal": "Base Loan Capital",
+            "calc-detail-equity": "Initial Deposit Value",
+            "calc-btn-apply": "Pre-Qualify Funding",
+            "consult-badge": "Consultation Booking",
+            "consult-title": "Private Portfolio Alignment",
+            "consult-subtitle": "Request custom portfolios, arrange secure asset viewing, or align structural valuations with senior advisors.",
+            "contact-insta-hook": "Follow us on social networks where we publish cinematic, premium video walksheets of every listings under management.",
+            "form-title": "Format Secure Inquiry",
+            "form-desc": "Completing your configuration details automatically structures a high-conversion transactional draft routed instantly to our desks.",
+            "form-label-name": "Full Name",
+            "form-label-objective": "Primary Alignment",
+            "form-label-budget": "Allocation Ceiling (Euro)",
+            "form-label-neighborhood": "Area Focus",
+            "form-label-details": "Aesthetic Requirements",
+            "form-btn-submit": "Dispatch Inquiry via WhatsApp",
+            "form-encryption": "DIRECT DATA ROUTING TO YOUR ENCRYPTED INSTANT MOBILE WHATSAPP ENDPOINT.",
+            "footer-desc": "Servicing sovereign real estate acquisitions, luxury tenancy requirements, and architectural investment alignings with confidentiality.",
+            "footer-links-title": "Operational Map",
+            "footer-hours-title": "Client Access",
+            "footer-hours-desc": "Consultancy operations are open during standard peak cycles for scheduling private physical inspections."
         },
         al: {
-            "nav-properties": "Pronat",
-            "nav-why-us": "Pse Ne",
-            "nav-calculator": "Kalkulatori",
-            "nav-contact": "Kontakt",
-            "hero-instagram-tag": "@inhouse_real.estate në Instagram",
-            "hero-title-main": "Gjeni Shtëpinë Tuaj të Ëndrrave në",
-            "hero-subtitle": "Apartamente premium, vila ekskluzive dhe hapësira luksoze të përzgjedhura me kujdes për blerësit dhe qiramarrësit në zonat më prestigjioze të Shqipërisë.",
-            "filter-location-label": "Lagjja / Vendndodhja",
-            "filter-location-all": "Të Gjitha Lokacionet (Tiranë)",
-            "filter-type-label": "Lloji i Pronës",
-            "filter-type-all": "Të gjitha llojet",
-            "filter-type-apt": "Apartamente",
-            "filter-type-villa": "Vila",
-            "filter-type-studio": "Garsoniere",
-            "filter-offer-label": "Statusi",
-            "filter-offer-all": "Qira & Shitje",
-            "filter-offer-sale": "Në Shitje",
-            "filter-offer-rent": "Me Qira",
-            "filter-btn": "Kërko Prona",
-            "stat-properties": "Prona Aktive",
-            "stat-response": "Përgjigje Mesatare",
-            "stat-verified": "Portofol i Verifikuar",
-            "stat-market": "Fokusi në Kryeqytet",
-            "properties-title": "Portofoli i Pronave",
-            "properties-subtitle": "Stile arkitekturore të shkëlqyera dhe komoditet i lartë jetese në zonat më të mira të Tiranës.",
-            "tab-sale": "Bli",
+            "hero-social-label": "Ndiqni pamjet e pronave tona ekskluzive në Instagram",
+            "hero-title-1": "Krijojmë Vizione të",
+            "hero-title-2": "Prestigjit Arkitekturor",
+            "hero-subtitle": "Një portofol i kuruar i pronave ultra-luksoze, rezidencave ekskluzive dhe hapësirave mahnitëse në destinacionet kryesore të vendit.",
+            "label-location": "Vendndodhja",
+            "label-type": "Lloji i Pronës",
+            "label-offer": "Disponueshmëria",
+            "btn-discover": "Zbuloni",
+            "portfolio-subtitle": "Koleksioni i Kuruar",
+            "portfolio-title": "Mrekullitë Arkitekturore",
+            "tab-all": "Të Gjitha",
+            "tab-buy": "Bli",
             "tab-rent": "Qira",
-            "empty-properties-title": "Nuk u gjet asnjë pronë",
-            "empty-properties-desc": "Provoni të ndryshoni filtrat tuaj të kërkimit ose na kontaktoni direkt.",
-            "why-label": "Shërbime Premium",
-            "why-title": "Pse të Zgjidhni inHouse Real Estate",
-            "why-subtitle": "Duke fuqizuar blerësit dhe shitësit e pronave me akses modern digjital, ekspertizë të pakrahasueshme lokale dhe komunikim të shpejtë.",
-            "why-f1-title": "Komunikim i Drejtpërdrejtë në WhatsApp",
-            "why-f1-desc": "Rezervim i menjëhershëm i vizitave me agjentët tanë kryesorë. Dërgoni pronat direkt te këshilltarët tanë me një klikim të thjeshtë.",
-            "why-f2-title": "Prona Premium të Përzgjedhura",
-            "why-f2-desc": "Ne personalisht inspektojmë dhe filmojmë çdo pronë për të siguruar transparencë maksimale dhe standarde të larta.",
-            "why-f3-title": "Përllogaritje Financiare e Menjëhershme",
-            "why-f3-desc": "Llogaritjet tona të integruara i lejojnë investitorët dhe qiramarrësit të analizojnë buxhetet e tyre përpara vizitës së parë.",
-            "calc-badge": "Planifikim Financiar",
-            "calc-title": "Kalkulatori i Investimit",
-            "calc-price-label": "Çmimi i Pronës",
-            "calc-down-label": "Pagesa e Parë",
-            "calc-rate-label": "Norma vjetore e Interesit",
-            "calc-term-label": "Kohëzgjatja e Kredise",
-            "calc-est-title": "Vlerësimi Mujor i Kredisë",
-            "calc-est-subtitle": "Vlerësime për referencë bazuar në kushtet tipike bankare në Shqipëri.",
-            "calc-per-month": "/ Në Muaj",
-            "calc-total-loan": "Totali i Kredisë:",
-            "calc-downpayment-val": "Totali i Pagesës së Parë:",
-            "calc-apply-btn": "Apliko për Kualifikim Tani",
-            "contact-badge": "Konsulencë e Menjëhershme",
-            "contact-title": "Le të Sigurojmë Pronën Tuaj të Radhës",
-            "contact-subtitle": "Na kontaktoni menjëherë me WhatsApp, Email, ose na vizitoni në zemër të Tiranës. Ne jemi të përkushtuar t'ju kthejmë përgjigje në më pak se 2 orë.",
-            "contact-call": "Na Telefononi ose WhatsApp",
-            "contact-address": "Rruga Hoxha Tahsin, Tiranë, Shqipëri",
-            "contact-pitch": "Ne ngarkojmë vazhdimisht video walkthrough të shtëpive tona të reja. Mos humbisni story-t tona të përditshme!",
-            "form-title": "Dërgo Kërkesë të Shpejtë në WhatsApp",
-            "form-subtitle": "Shkruani emrin tuaj dhe zgjidhni preferencat, dhe ne do të përgatisim një mesazh të personalizuar gati për t'u dërguar në WhatsApp.",
-            "form-name": "Emri dhe Mbiemri Juaj",
-            "form-interest": "Unë jam i interesuar të",
-            "form-interest-buy": "Blej një Pronë Premium",
-            "form-interest-rent": "Marr me Qira një Apartament",
-            "form-interest-list": "Regjistroj pronën time për Shitje/Qira",
-            "form-neighborhood": "Lagjja e Preferuar",
-            "form-budget": "Buxheti i Përafërt (Euro)",
-            "form-msg": "Kërkesa Specifike",
-            "form-submit": "Dërgo Mesazh me WhatsApp",
-            "form-secure": "Lidhet automatikisht me agjentët e inHouse Real Estate. Falas dhe e sigurt.",
-            "footer-desc": "Duke u shërbyer blerësve të shtëpive, investitorëve dhe qiramarrësve elitarë në të gjithë pronat më të mira të Tiranës me shërbime të dedikuara.",
-            "footer-links-title": "Navigim i Shpejtë",
-            "footer-office-desc": "Zyra jonë kryesore ndodhet pranë zonës dinamike të Pazarit të Ri / Rrugës Hoxha Tahsin. Ejani për një kafe për të diskutuar strategjinë tuaj të investimit."
+            "empty-title": "Nuk u Gjet asnjë Pronë",
+            "empty-desc": "Përshtatni parametrat e filtrimit më lart për të parë më shumë zhvillime premium.",
+            "pillars-badge": "Shtylla tona",
+            "pillars-title": "Elegancë në Ekzekutim",
+            "pillar1-title": "Siguri e Pakompromis",
+            "pillar1-desc": "Konfidencialiteti dhe sovraniteti juaj transaksional mbrohen përmes çdo marrëveshjeje private.",
+            "pillar2-title": "Gjeovendndodhje Elitare",
+            "pillar2-desc": "Sigurimi i aksesit në tokë dhe hapësira qiellore që përfaqësojnë potencial të lartë vlerësimi.",
+            "pillar3-title": "Përcjellje e Personalizuar",
+            "pillar3-desc": "Këshilltarët tanë organizojnë çdo auditim strukturor, vlerësim të personalizuar dhe kalim ligjor.",
+            "calc-badge": "Inxhinieri Financiare",
+            "calc-title": "Kalkulatori i Personalizuar",
+            "calc-label-valuation": "Vlerësimi i Pronës",
+            "calc-label-equity": "Kapitali i Alokuar",
+            "calc-label-term": "Periudha e Amortizimit",
+            "calc-label-rate": "Norma e Interesit",
+            "calc-output-title": "Shpenzimi Mujor i Amortizuar",
+            "calc-output-subtitle": "Parametrat e parashikuar të këshillimit të përgjithshëm për planifikim paraprak.",
+            "calc-monthly-sub": "/ Afati Mujor",
+            "calc-detail-principal": "Kapitali Bazë i Kredisë",
+            "calc-detail-equity": "Vlera Fillestare e Depozitës",
+            "calc-btn-apply": "Parakualifiko Financimin",
+            "consult-badge": "Rezervimi i Konsulencës",
+            "consult-title": "Përshtatje Private e Portofolit",
+            "consult-subtitle": "Kërkoni portofol të personalizuar, organizoni vizitë të sigurt në pronë ose konsulencë me këshilltarët tanë seniorë.",
+            "contact-insta-hook": "Na ndiqni në rrjetet tona sociale ku publikojmë video prezantime kinematografike të të gjitha pronave tona.",
+            "form-title": "Formato Kërkesën e Sigurt",
+            "form-desc": "Plotësimi i detajeve të konfigurimit strukturon automatikisht një kërkesë transaksionale të gatshme menjëherë për ne.",
+            "form-label-name": "Emri dhe Mbiemri",
+            "form-label-objective": "Synimi Kryesor",
+            "form-label-budget": "Tavan i Buxhetit (Euro)",
+            "form-label-neighborhood": "Fokusi i Zonës",
+            "form-label-details": "Kërkesat Estetike",
+            "form-btn-submit": "Dërgo Kërkesën në WhatsApp",
+            "form-encryption": "DREJTIMI I DREJTPËRDREJTË I TË DHËNAVE NË WHATSAPP-IN TONË TË SIGURUAR.",
+            "footer-desc": "Duke u shërbyer blerësve elitarë, kërkesave të qirasë luksoze dhe investimeve arkitekturore me diskretesë të plotë.",
+            "footer-links-title": "Harta Operacionale",
+            "footer-hours-title": "Aksesi i Klientit",
+            "footer-hours-desc": "Operacionet e konsulencës janë të hapura gjatë orareve standarde për planifikimin e vizitave fizike private."
         }
     };
 
-    // Current State Management
-    let currentLang = 'en';
-    let activeTabFilter = 'all';
+    // State parameters
+    let currentLanguage = 'en';
+    let currentGridFilter = 'all';
 
-    // Simulated Premium Property Data representing actual listings in Tirana, Albania
-    const propertiesData = [
+    // Selections cache
+    let filterValues = {
+        location: 'all',
+        type: 'all',
+        offer: 'all'
+    };
+
+    // Luxury Generic Property Portfolio
+    const portfolioListings = [
         {
             id: 1,
-            title_en: "Ultra-Modern 2+1 Apartment with Lake View",
-            title_al: "Super Apartament 2+1 me Pamje nga Liqeni",
-            location: "Dry Lake",
-            locationFull: "Liqeni i Thatë, Tirana",
-            type: "Apartment",
+            title_en: "Horizon Heights Penthouse Suite",
+            title_al: "Suiten Penthouse Pamje nga Horizonti",
+            location_en: "Dry Lake Area",
+            location_al: "Zona e Liqenit të Thatë",
+            type: "Penthouse",
             offer: "Sale",
-            price: 132600,
-            area: 96,
-            beds: 2,
-            baths: 2,
-            imgUrl: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
-            tags_en: ["Elite Complex", "Lake View", "Parking Space"],
-            tags_al: ["Kompleks Elitar", "Pamje nga Liqeni", "Post Parkimi Included"]
+            price: 780000,
+            area: 195,
+            beds: 3,
+            baths: 3,
+            img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
+            badges_en: ["Panoramic", "Infinity pool access", "Bespoke automation"],
+            badges_al: ["Panoramik", "Pishinë infinit", "Shtëpi inteligjente"]
         },
         {
             id: 2,
-            title_en: "Exclusive Modern Villa",
-            title_al: "Vilë Ekskluzive Moderne",
-            location: "Rolling Hills",
-            locationFull: "Rolling Hills Residence, Farka",
+            title_en: "Obsidian Ridge Woodland Mansion",
+            title_al: "Rezidencë Arkitekturore në Mes të Pyllit",
+            location_en: "Rolling Hills",
+            location_al: "Rolling Hills",
             type: "Villa",
             offer: "Sale",
-            price: 650000,
-            area: 378,
+            price: 1350000,
+            area: 480,
             beds: 5,
-            baths: 4,
-            imgUrl: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
-            tags_en: ["High Security", "Private Yard", "Luxury Interior"],
-            tags_al: ["Siguri 24h", "Oborr Privat", "Interior Luksoz"]
+            baths: 5,
+            img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
+            badges_en: ["Thermal HVAC", "Helipad access", "Private botanical yard"],
+            badges_al: ["Termo HVAC", "Kopsht botanik", "Siguri maksimale"]
         },
         {
             id: 3,
-            title_en: "Elegant Furnished 1+1 Apartment",
-            title_al: "Apartament 1+1 Mobiluar me Elegancë",
-            location: "Ali Demi",
-            locationFull: "Mangalem Complex, Ali Demi",
+            title_en: "Minimalist Glacial Urban Apartment",
+            title_al: "Apartament Minimalist në Qendër",
+            location_en: "Dry Lake Area",
+            location_al: "Zona e Liqenit të Thatë",
             type: "Apartment",
             offer: "Rent",
-            price: 450,
-            area: 57,
-            beds: 1,
-            baths: 1,
-            imgUrl: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80",
-            tags_en: ["New Construction", "Double Glazed", "Ready to Live"],
-            tags_al: ["Ndërtim i Ri", "Xhama Double Glass", "Gati për banim"]
+            price: 2200,
+            area: 110,
+            beds: 2,
+            baths: 2,
+            img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80",
+            badges_en: ["Sound Isolation", "Marble fittings", "Fully Managed"],
+            badges_al: ["Izolim Akustik", "Mermer italian", "I mobiluar totalisht"]
         },
         {
             id: 4,
-            title_en: "Premium Studio Apartment",
-            title_al: "Garsoniere Premium në Shitje",
-            location: "Ali Demi",
-            locationFull: "Ali Demi Street, Tirana",
-            type: "Studio",
+            title_en: "Sunset Serenade Cove Lodge",
+            title_al: "Vilë Bregdetare me Pamje Perëndimi",
+            location_en: "Exclusive Coastal",
+            location_al: "Zonë Ekskluzive Bregdetare",
+            type: "Villa",
             offer: "Sale",
-            price: 60000,
-            area: 33,
-            beds: 1,
-            baths: 1,
-            imgUrl: "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?auto=format&fit=crop&w=800&q=80",
-            tags_en: ["Investment Ready", "Natural Light", "Fully Furnished"],
-            tags_al: ["Ideale për Investim", "Dritë Natyrale", "Plotësisht e mobiluar"]
+            price: 1950000,
+            area: 520,
+            beds: 6,
+            baths: 6.5,
+            img: "https://images.unsplash.com/photo-1512915922686-57c11dde9b6b?auto=format&fit=crop&w=800&q=80",
+            badges_en: ["Sandy access", "Triple security perimeter", "Yacht deck"],
+            badges_al: ["Akses në plazh", "Siguri maksimale", "Ankorim për jaht"]
         },
         {
             id: 5,
-            title_en: "Affordable 1+1 Cozy Residence",
-            title_al: "Apartament 1+1 i Këndshëm me Çmim Okazion",
-            location: "Kamez",
-            locationFull: "Teuta Street, near Ulliri, Kamez",
+            title_en: "Sovereign Skyloft Residence",
+            title_al: "Skyloft Apartament Premium",
+            location_en: "Dry Lake Area",
+            location_al: "Zona e Liqenit të Thatë",
             type: "Apartment",
-            offer: "Sale",
-            price: 59000,
-            area: 67,
-            beds: 1,
-            baths: 1,
-            imgUrl: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80",
-            tags_en: ["Bargain", "West Orientation", "New Elevators"],
-            tags_al: ["Çmim Okazion", "Orientim nga Perëndimi", "Ashensor i ri"]
+            offer: "Rent",
+            price: 3400,
+            area: 145,
+            beds: 2,
+            baths: 2.5,
+            img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80",
+            badges_en: ["Italian design", "Integrated audio", "Concierge access"],
+            badges_al: ["Dizajn italian", "Audio e integruar", "Shërbim portieri"]
         },
         {
             id: 6,
-            title_en: "Luxurious 2+1 Apartment near Dry Lake",
-            title_al: "Apartament Luksoz 2+1 tek Liqeni i Thatë",
-            location: "Dry Lake",
-            locationFull: "Dry Lake (Near Radisson Hotel), Tirana",
-            type: "Apartment",
+            title_en: "Sylvan Canopy Sanctuary",
+            title_al: "Vilë Moderne e Rrethuar nga Natyra",
+            location_en: "Rolling Hills",
+            location_al: "Rolling Hills",
+            type: "Villa",
             offer: "Rent",
-            price: 550,
-            area: 96,
-            beds: 2,
-            baths: 2,
-            imgUrl: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80",
-            tags_en: ["Premium Area", "Air Conditioned", "Balcony"],
-            tags_al: ["Zonë e Preferuar", "Klimatizuar", "Ballkon i gjerë"]
+            price: 4900,
+            area: 360,
+            beds: 4,
+            baths: 4,
+            img: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80",
+            badges_en: ["Secured Compound", "Solar heating", "Wine vaulting"],
+            badges_al: ["Kompleks i siguruar", "Ngrohje diellore", "Kompakt verërash"]
         }
     ];
 
-    // Initialize Page on Load
+    // Initialization lifecycle on wind load
     window.onload = function() {
-        renderProperties(propertiesData);
-        calculateMortgage();
+        renderBespokeGrid();
+        initializeScrollObserver();
+        runFinancialModel();
+        
+        // Setup initial range fill colors
+        document.querySelectorAll('input[type="range"]').forEach(slider => {
+            updateRangeFill(slider);
+        });
     };
 
-    // Translation toggler function
-    function toggleLang(lang) {
-        currentLang = lang;
+    // Global Language Toggle Logic
+    function setLanguage(lang) {
+        currentLanguage = lang;
         
-        // Update Button Active state
-        document.getElementById('lang-btn-en').className = lang === 'en' ? 'px-2.5 py-1 text-xs rounded font-bold transition duration-200 bg-gold-500 text-charcoal-900' : 'px-2.5 py-1 text-xs rounded font-bold transition duration-200 text-charcoal-400 hover:text-white';
-        document.getElementById('lang-btn-al').className = lang === 'al' ? 'px-2.5 py-1 text-xs rounded font-bold transition duration-200 bg-gold-500 text-charcoal-900' : 'px-2.5 py-1 text-xs rounded font-bold transition duration-200 text-charcoal-400 hover:text-white';
+        document.getElementById('lang-en').className = lang === 'en' ? 'px-3 py-1 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 bg-gold-400 text-obsidian-950' : 'px-3 py-1 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 text-zinc-400';
+        document.getElementById('lang-al').className = lang === 'al' ? 'px-3 py-1 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 bg-gold-400 text-obsidian-950' : 'px-3 py-1 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 text-zinc-400';
 
-        // Loop and replace values for elements with data-i18n attribute
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            if (translations[lang][key]) {
-                el.innerText = translations[lang][key];
+        document.querySelectorAll('[id]').forEach(el => {
+            const key = el.id;
+            if (library[lang][key]) {
+                el.innerText = library[lang][key];
             }
         });
 
-        // Run current filters so cards re-render with correct language
-        runFilters();
-        calculateMortgage();
-    }
-
-    // Toggle Mobile Burger Navigation Drawer
-    function toggleMobileMenu() {
-        const menu = document.getElementById('mobile-menu');
-        const icon = document.getElementById('menu-icon');
-        if (menu.classList.contains('hidden')) {
-            menu.classList.remove('hidden');
-            icon.className = "fa-solid fa-xmark";
+        // Update inputs placeholder tags
+        if(lang === 'al') {
+            document.getElementById('input-name').placeholder = "P.sh. Sterling Hunter";
+            document.getElementById('input-objective').placeholder = "P.sh. Blerje Vile në Bregdet";
+            document.getElementById('input-budget').placeholder = "P.sh. 500,000 €";
+            document.getElementById('input-neighborhood').placeholder = "P.sh. Zona e Liqenit të Thatë";
+            document.getElementById('input-details').placeholder = "P.sh. Kopsht privat, lartësi tavanësh, ballkon me pamje nga perëndimi...";
         } else {
-            menu.classList.add('hidden');
-            icon.className = "fa-solid fa-bars";
+            document.getElementById('input-name').placeholder = "E.g. Sterling Hunter";
+            document.getElementById('input-objective').placeholder = "E.g. Signature Villa Acquisition";
+            document.getElementById('input-budget').placeholder = "E.g. 500,000 €";
+            document.getElementById('input-neighborhood').placeholder = "E.g. Dry Lake Zone";
+            document.getElementById('input-details').placeholder = "E.g. Private garden views, structural custom high-ceilings, wrap-around sunset loggias...";
         }
+
+        renderBespokeGrid();
+        runFinancialModel();
+        triggerToastNotification(lang === 'en' ? "Language toggled successfully" : "Gjuha u ndryshua me sukses");
     }
 
-    // Render properties grid safely
-    function renderProperties(data) {
-        const container = document.getElementById('properties-container');
-        const emptyState = document.getElementById('empty-listings-state');
-        container.innerHTML = '';
+    // Toggle Custom Dropdowns
+    function toggleCustomSelect(id) {
+        // Close any other open dropdowns first
+        document.querySelectorAll('.custom-select').forEach(sel => {
+            if (sel.id !== id) {
+                sel.classList.remove('custom-select-active');
+            }
+        });
+        document.getElementById(id).classList.toggle('custom-select-active');
+    }
 
-        if (data.length === 0) {
+    // Capture dropdown updates and execute filtration pipeline
+    function selectOption(dropdownId, value, text) {
+        const dropdown = document.getElementById(dropdownId);
+        dropdown.querySelector('.selected-text').innerText = text;
+        dropdown.classList.remove('custom-select-active');
+
+        // Cache the updated selection state
+        if (dropdownId === 'dropdown-location') filterValues.location = value;
+        if (dropdownId === 'dropdown-type') filterValues.type = value;
+        if (dropdownId === 'dropdown-offer') filterValues.offer = value;
+
+        renderBespokeGrid();
+    }
+
+    // Close dropdowns on outside clicks
+    window.addEventListener('click', function(e) {
+        if (!e.target.closest('.custom-select')) {
+            document.querySelectorAll('.custom-select').forEach(sel => {
+                sel.classList.remove('custom-select-active');
+            });
+        }
+    });
+
+    // Custom Sliding Tab Selection
+    function setGridTab(status, element) {
+        currentGridFilter = status;
+
+        // Position pill dynamically
+        const pill = document.getElementById('tab-pill');
+        pill.style.width = `${element.offsetWidth}px`;
+        pill.style.left = `${element.offsetLeft}px`;
+
+        // Update tab styling
+        const buttons = [document.getElementById('tab-all'), document.getElementById('tab-buy'), document.getElementById('tab-rent')];
+        buttons.forEach(btn => {
+            if (btn === element) {
+                btn.className = "relative z-10 px-6 py-2 rounded-full text-xs font-bold tracking-wider text-obsidian-950 transition-colors duration-300 font-sans";
+            } else {
+                btn.className = "relative z-10 px-6 py-2 rounded-full text-xs font-bold tracking-wider text-zinc-400 hover:text-white transition-colors duration-300 font-sans";
+            }
+        });
+
+        renderBespokeGrid();
+    }
+
+    // Dynamically styles progress backgrounds for range sliders
+    function updateRangeFill(slider) {
+        const percentage = (slider.value - slider.min) / (slider.max - slider.min) * 100;
+        slider.style.background = `linear-gradient(to right, #D4AF37 0%, #D4AF37 ${percentage}%, #27272A ${percentage}%, #27272A 100%)`;
+    }
+
+    // Advanced dynamic mortgage calculations
+    function runFinancialModel() {
+        const valuation = parseFloat(document.getElementById('input-valuation').value);
+        const equityPct = parseFloat(document.getElementById('input-equity').value);
+        const termYears = parseInt(document.getElementById('input-term').value);
+        const ratePct = parseFloat(document.getElementById('input-rate').value);
+
+        // Update Slider backgrounds
+        document.querySelectorAll('input[type="range"]').forEach(slider => {
+            updateRangeFill(slider);
+        });
+
+        // Label formatting text updates
+        document.getElementById('label-val-valuation').innerText = '€' + valuation.toLocaleString();
+        document.getElementById('label-val-equity').innerText = `${equityPct}%`;
+        document.getElementById('label-val-rate').innerText = `${ratePct}%`;
+        document.getElementById('label-val-term').innerText = currentLanguage === 'en' ? `${termYears} Years` : `${termYears} Vjet`;
+
+        // Calculation algorithms
+        const equityDeposit = (valuation * equityPct) / 100;
+        const principalLoan = valuation - equityDeposit;
+
+        const monthlyRate = (ratePct / 100) / 12;
+        const totalPayments = termYears * 12;
+
+        let monthlyAmount = 0;
+        if (monthlyRate === 0) {
+            monthlyAmount = principalLoan / totalPayments;
+        } else {
+            monthlyAmount = (principalLoan * monthlyRate * Math.pow(1 + monthlyRate, totalPayments)) / 
+                            (Math.pow(1 + monthlyRate, totalPayments) - 1);
+        }
+
+        // Output formatting edits
+        document.getElementById('calc-monthly').innerText = '€' + Math.round(monthlyAmount).toLocaleString();
+        document.getElementById('calc-val-principal').innerText = '€' + Math.round(principalLoan).toLocaleString();
+        document.getElementById('calc-val-equity').innerText = '€' + Math.round(equityDeposit).toLocaleString();
+    }
+
+    // Prefills form fields when pre-qualification is initiated
+    function requestFinancialPreQualify() {
+        const val = document.getElementById('input-valuation').value;
+        const term = document.getElementById('input-term').value;
+        const est = document.getElementById('calc-monthly').innerText;
+
+        document.getElementById('input-objective').value = currentLanguage === 'en' ? "Mortgage Pre-Qualification Access" : "Kërkesë për Parakualifikim Kredie";
+        document.getElementById('input-budget').value = `€${parseFloat(val).toLocaleString()}`;
+        document.getElementById('input-neighborhood').value = currentLanguage === 'en' ? "Global Territory Focus" : "Zonë Globale";
+
+        const textEn = `Requesting structured capital valuation of €${parseFloat(val).toLocaleString()} over a duration term of ${term} years. Expected monthly payment parameter is estimated around ${est}.`;
+        const textAl = `Kërkoj strukturuar parakualifikim kapitali prej €${parseFloat(val).toLocaleString()} për një afat prej ${term} vjetësh. Pagesa mujore e parashikuar është rreth ${est}.`;
+
+        document.getElementById('input-details').value = currentLanguage === 'en' ? textEn : textAl;
+
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        triggerToastNotification(currentLanguage === 'en' ? "Financing parameters mapped to consultation form!" : "Parametrat u futën në formën e kontaktit!");
+    }
+
+    // Prefills form based on specific grid card listings
+    function initiateListingInquiry(id) {
+        const asset = portfolioListings.find(p => p.id === id);
+        if (!asset) return;
+
+        const title = currentLanguage === 'en' ? asset.title_en : asset.title_al;
+        const loc = currentLanguage === 'en' ? asset.location_en : asset.location_al;
+
+        document.getElementById('input-objective').value = currentLanguage === 'en' ? `Inquiry: ${asset.type}` : `Kërkesë: ${asset.type}`;
+        document.getElementById('input-budget').value = asset.offer === 'Rent' ? `€${asset.price.toLocaleString()}/mo` : `€${asset.price.toLocaleString()}`;
+        document.getElementById('input-neighborhood').value = loc;
+
+        const textEn = `Hello, I saw your premium architectural listing "${title}" in ${loc}. I would like to arrange a private viewing scheduling and structural alignment brief.`;
+        const textAl = `Përshëndetje, pashë pronën tuaj ekskluzive "${title}" në ${loc}. Dëshiroj të organizojmë një vizitë private dhe një takim konsulence.`;
+
+        document.getElementById('input-details').value = currentLanguage === 'en' ? textEn : textAl;
+
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        triggerToastNotification(currentLanguage === 'en' ? "Listing credentials pre-formatted below!" : "Të dhënat e pronës u plotësuan më poshtë!");
+    }
+
+    // Generates completely customizable lead templates and opens WhatsApp instantly
+    function transmitLeadToWhatsApp() {
+        const name = document.getElementById('input-name').value || "Sovereign Partner";
+        const objective = document.getElementById('input-objective').value || "Private Acquisition Portfolio";
+        const ceiling = document.getElementById('input-budget').value || "Flexible Ceiling";
+        const zone = document.getElementById('input-neighborhood').value || "Premium Location Focus";
+        const details = document.getElementById('input-details').value || "Awaiting architectural alignments brief.";
+
+        const formattedDraft = `*VÉRASTE LUXURY ACQUISITION DIRECT ROUTE*\n\n` +
+                               `• *Client Name:* ${name}\n` +
+                               `• *Target Objective:* ${objective}\n` +
+                               `• *Zone Boundary:* ${zone}\n` +
+                               `• *Allocation Budget:* ${ceiling}\n\n` +
+                               `*Aesthetic Focus Details:* "${details}"\n\n` +
+                               `Direct routing enabled.`;
+
+        // Direct routing open link (blank whatsapp endpoint for generic capability)
+        const targetUrl = `https://wa.me/+00000000000?text=${encodeURIComponent(formattedDraft)}`;
+        window.open(targetUrl, '_blank');
+        triggerToastNotification(currentLanguage === 'en' ? "Secure message formatted!" : "Mesazhi u formatua me sukses!");
+    }
+
+    // Handles Grid Filtering Operations
+    function renderBespokeGrid() {
+        const grid = document.getElementById('property-grid-container');
+        const emptyState = document.getElementById('no-listings');
+        grid.innerHTML = '';
+
+        // Run multi-tiered filtration algorithm
+        let filteredItems = portfolioListings;
+
+        // 1. Dropdown Location filter
+        if (filterValues.location !== 'all') {
+            const mappedLocation = filterValues.location === 'lake' ? "Dry Lake Area" :
+                                   filterValues.location === 'hills' ? "Rolling Hills" : "Exclusive Coastal";
+            filteredItems = filteredItems.filter(p => p.location_en.toLowerCase() === mappedLocation.toLowerCase());
+        }
+
+        // 2. Dropdown Type filter
+        if (filterValues.type !== 'all') {
+            filteredItems = filteredItems.filter(p => p.type.toLowerCase() === filterValues.type.toLowerCase());
+        }
+
+        // 3. Dropdown Availability status filter
+        let currentAvailability = filterValues.offer;
+        // Override with sliding tabs selector if active
+        if (currentGridFilter !== 'all') currentAvailability = currentGridFilter;
+
+        if (currentAvailability !== 'all') {
+            filteredItems = filteredItems.filter(p => p.offer.toLowerCase() === currentAvailability.toLowerCase());
+        }
+
+        // Render Empty state if null entries match
+        if (filteredItems.length === 0) {
             emptyState.classList.remove('hidden');
             return;
         } else {
             emptyState.classList.add('hidden');
         }
 
-        data.forEach(p => {
-            const title = currentLang === 'en' ? p.title_en : p.title_al;
-            const tags = currentLang === 'en' ? p.tags_en : p.tags_al;
-            const isRent = p.offer === 'Rent';
-            const priceFormatted = isRent ? `€${p.price} / month` : `€${p.price.toLocaleString()}`;
-            const statusBadge = isRent ? (currentLang === 'en' ? 'For Rent' : 'Me Qira') : (currentLang === 'en' ? 'For Sale' : 'Në Shitje');
-            
-            // Build Tags HTML
-            let tagsHtml = '';
-            tags.forEach(tag => {
-                tagsHtml += `<span class="bg-charcoal-50 border border-charcoal-200 text-[10px] px-2 py-0.5 rounded text-charcoal-600 font-medium">${tag}</span>`;
+        // Build premium listing layouts dynamically
+        filteredItems.forEach(item => {
+            const title = currentLanguage === 'en' ? item.title_en : item.title_al;
+            const location = currentLanguage === 'en' ? item.location_en : item.location_al;
+            const badges = currentLanguage === 'en' ? item.badges_en : item.badges_al;
+            const isRent = item.offer === 'Rent';
+
+            const formattedPrice = isRent ? `€${item.price.toLocaleString()}/mo` : `€${item.price.toLocaleString()}`;
+            const labelOffer = isRent ? (currentLanguage === 'en' ? 'Rent' : 'Qira') : (currentLanguage === 'en' ? 'Acquisition' : 'Shitje');
+
+            let badgesHtml = '';
+            badges.forEach(badge => {
+                badgesHtml += `<span class="bg-white/5 border border-white/5 px-2.5 py-1 rounded text-[9px] uppercase tracking-wider text-zinc-400 font-bold font-sans transition-colors duration-300 hover:bg-gold-400/10 hover:text-gold-200">${badge}</span>`;
             });
 
             const card = document.createElement('div');
-            card.className = "bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-charcoal-200/50 transition duration-300 transform hover:-translate-y-1 flex flex-col justify-between";
+            card.className = "group bg-obsidian-900 rounded-3xl overflow-hidden border border-white/5 hover:border-gold-400/30 shadow-lg hover:shadow-2xl transition-all duration-500 flex flex-col justify-between transform hover:-translate-y-1.5";
             card.innerHTML = `
                 <div>
-                    <!-- Image and Badge -->
-                    <div class="relative h-52 overflow-hidden bg-charcoal-800">
-                        <img src="${p.imgUrl}" alt="${title}" class="w-full h-full object-cover transition duration-500 hover:scale-105" onerror="this.src='https://placehold.co/600x400/E9E9E9/111111?text=inHouse+Real+Estate'">
-                        <span class="absolute top-4 left-4 ${isRent ? 'bg-blue-600' : 'bg-gold-500'} text-white text-[10px] uppercase tracking-wider font-bold px-2.5 py-1 rounded shadow-sm">
-                            ${statusBadge}
+                    <!-- Visual frame wrapper -->
+                    <div class="relative h-64 overflow-hidden bg-obsidian-950">
+                        <img src="${item.img}" alt="${title}" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" onerror="this.src='https://placehold.co/600x400/0A0A0C/D4AF37?text=Preview+Locked'">
+                        
+                        <!-- Premium Availability glass badge -->
+                        <span class="absolute top-4 left-4 glass-panel text-[9px] uppercase tracking-widest text-gold-400 font-extrabold px-3.5 py-1.5 rounded-lg">
+                            ${labelOffer}
                         </span>
-                        <span class="absolute bottom-4 right-4 bg-charcoal-900/80 backdrop-blur-md text-white text-xs px-2.5 py-1 rounded font-bold">
-                            ${p.area} m²
+                        
+                        <!-- Dimensional scope footprint indicator -->
+                        <span class="absolute bottom-4 right-4 bg-obsidian-950/80 backdrop-blur-md text-white text-[10px] uppercase tracking-widest font-semibold px-3 py-1.5 rounded-lg border border-white/10">
+                            ${item.area} m²
                         </span>
                     </div>
 
-                    <!-- Details -->
-                    <div class="p-6">
-                        <div class="flex items-center gap-1.5 text-xs text-gold-700 font-medium mb-2">
-                            <i class="fa-solid fa-location-dot"></i>
-                            <span>${p.locationFull}</span>
+                    <!-- Metadata contents area -->
+                    <div class="p-8">
+                        <div class="flex items-center gap-1.5 text-[10px] text-gold-400 uppercase tracking-widest font-semibold mb-3">
+                            <i class="fa-solid fa-location-crosshairs animate-pulse"></i>
+                            <span>${location}</span>
                         </div>
-                        <h3 class="font-serif font-bold text-lg text-charcoal-900 line-clamp-1 mb-3 hover:text-gold-600 transition cursor-pointer" onclick="openDetailsInquiry(${p.id})">
+                        <h3 class="font-serif font-light text-2xl text-white tracking-wide leading-tight mb-4 group-hover:text-gold-300 transition-colors duration-300 line-clamp-1 cursor-pointer" onclick="initiateListingInquiry(${item.id})">
                             ${title}
                         </h3>
-                        
-                        <!-- Mini Specs -->
-                        <div class="flex gap-4 text-xs text-charcoal-500 border-b border-charcoal-100 pb-4 mb-4">
-                            <span class="flex items-center gap-1"><i class="fa-solid fa-bed text-charcoal-400"></i> ${p.beds} Beds</span>
-                            <span class="flex items-center gap-1"><i class="fa-solid fa-bath text-charcoal-400"></i> ${p.baths} Baths</span>
-                            <span class="flex items-center gap-1"><i class="fa-solid fa-expand text-charcoal-400"></i> ${p.area} m²</span>
+
+                        <!-- Quantitative details listing indicators -->
+                        <div class="flex gap-6 text-[11px] text-zinc-500 uppercase tracking-widest font-semibold border-b border-white/5 pb-5 mb-5 font-sans">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-bed text-gold-400/60"></i> ${item.beds} Beds</span>
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-bath text-gold-400/60"></i> ${item.baths} Baths</span>
                         </div>
 
-                        <!-- Tag Badges -->
-                        <div class="flex flex-wrap gap-1.5 mb-4">
-                            ${tagsHtml}
+                        <!-- Pill Tags -->
+                        <div class="flex flex-wrap gap-1.5">
+                            ${badgesHtml}
                         </div>
                     </div>
                 </div>
 
-                <!-- Price and Inquiry Call to Action -->
-                <div class="bg-charcoal-50/80 px-6 py-4 border-t border-charcoal-100 flex justify-between items-center">
+                <!-- Transaction values details base plate -->
+                <div class="bg-obsidian-950/60 px-8 py-5 border-t border-white/5 flex justify-between items-center">
                     <div>
-                        <span class="text-[9px] uppercase tracking-wider text-charcoal-400 block font-bold">Value Estimate</span>
-                        <span class="text-base font-serif font-bold text-gold-700">${priceFormatted}</span>
+                        <span class="text-[8px] uppercase tracking-[0.2em] text-zinc-500 block font-bold">Valuation Treaty</span>
+                        <span class="text-lg font-serif font-semibold text-gold-400">${formattedPrice}</span>
                     </div>
-                    <button onclick="openDetailsInquiry(${p.id})" class="bg-charcoal-900 hover:bg-gold-500 hover:text-charcoal-900 text-white px-3 py-2 rounded-lg text-xs font-bold transition duration-200 flex items-center gap-1 shadow-sm">
+                    <button onclick="initiateListingInquiry(${item.id})" class="h-10 px-4 bg-white/5 hover:bg-gold-400 hover:text-obsidian-950 text-white font-bold rounded-lg text-[10px] uppercase tracking-widest transition-all duration-300 flex items-center gap-1.5 border border-white/10 group-hover:border-gold-400">
                         <span>Book Visit</span>
-                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        <i class="fa-solid fa-arrow-right text-[8px] transition-transform duration-300 group-hover:translate-x-1"></i>
                     </button>
                 </div>
             `;
-            container.appendChild(card);
+            grid.appendChild(card);
         });
     }
 
-    // Scroll to Properties function
-    function scrollToProperties() {
+    // High End visual scroll-reveal animation observer
+    function initializeScrollObserver() {
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-node').forEach(node => {
+            obs.observe(node);
+        });
+    }
+
+    // Reset filters console elements back to defaults
+    function resetFiltersAndGrid() {
+        selectOption('dropdown-location', 'all', 'All Territories');
+        selectOption('dropdown-type', 'all', 'All Architecture');
+        selectOption('dropdown-offer', 'all', 'Buy & Rent');
+        setGridTab('all', document.getElementById('tab-all'));
+    }
+
+    function scrollToGrid() {
         document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Run filters depending on search selection
-    function runFilters() {
-        const locationVal = document.getElementById('filter-select-location').value;
-        const typeVal = document.getElementById('filter-select-type').value;
-        const offerVal = document.getElementById('filter-select-offer').value;
+    // Custom Toast engine
+    function triggerToastNotification(msg) {
+        const toast = document.getElementById('lux-toast');
+        const outputText = document.getElementById('lux-toast-msg');
+        outputText.innerText = msg;
 
-        let filtered = propertiesData;
+        toast.classList.remove('translate-y-32', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
 
-        // Apply Location Filter
-        if (locationVal !== 'all') {
-            filtered = filtered.filter(p => p.location === locationVal);
-        }
-
-        // Apply Type Filter
-        if (typeVal !== 'all') {
-            filtered = filtered.filter(p => p.type === typeVal);
-        }
-
-        // Apply Offer Status Filter (combining sidebar tab state too)
-        let activeOfferFilter = offerVal;
-        if (activeTabFilter !== 'all') {
-            activeOfferFilter = activeTabFilter;
-        }
-
-        if (activeOfferFilter !== 'all') {
-            filtered = filtered.filter(p => p.offer === activeOfferFilter);
-        }
-
-        renderProperties(filtered);
+        setTimeout(() => {
+            toast.classList.remove('translate-y-0', 'opacity-100');
+            toast.classList.add('translate-y-32', 'opacity-0');
+        }, 4000);
     }
 
-    // Tab-based Filter Toggler (All / Buy / Rent)
-    function setTabFilter(type) {
-        activeTabFilter = type;
-        
-        // Reset state classes
-        document.getElementById('tab-all').className = "px-4 py-2 text-xs md:text-sm rounded-lg font-bold transition duration-200 text-charcoal-600 hover:text-gold-500";
-        document.getElementById('tab-sale').className = "px-4 py-2 text-xs md:text-sm rounded-lg font-bold transition duration-200 text-charcoal-600 hover:text-gold-500";
-        document.getElementById('tab-rent').className = "px-4 py-2 text-xs md:text-sm rounded-lg font-bold transition duration-200 text-charcoal-600 hover:text-gold-500";
-
-        document.getElementById('tab-' + type.toLowerCase()).className = "px-4 py-2 text-xs md:text-sm rounded-lg font-bold transition duration-200 active-filter";
-
-        runFilters();
-    }
-
-    // Reset all selection elements back to initial
-    function resetFilters() {
-        document.getElementById('filter-select-location').value = 'all';
-        document.getElementById('filter-select-type').value = 'all';
-        document.getElementById('filter-select-offer').value = 'all';
-        activeTabFilter = 'all';
-        setTabFilter('all');
-    }
-
-    // Live Mortgage Calculation Logic
-    function calculateMortgage() {
-        const price = parseFloat(document.getElementById('calc-price').value);
-        const downPercent = parseFloat(document.getElementById('calc-down').value);
-        const ratePercent = parseFloat(document.getElementById('calc-rate').value);
-        const years = parseInt(document.getElementById('calc-term').value);
-
-        // Update Labels text
-        document.getElementById('val-price-text').innerText = '€' + price.toLocaleString();
-        document.getElementById('val-down-text').innerText = `€${((price * downPercent) / 100).toLocaleString()} (${downPercent}%)`;
-        document.getElementById('val-rate-text').innerText = `${ratePercent}%`;
-        
-        const termLabelEn = `${years} Years`;
-        const termLabelAl = `${years} Vjet`;
-        document.getElementById('val-term-text').innerText = currentLang === 'en' ? termLabelEn : termLabelAl;
-
-        // Calculate Principal & Down Payment Cash
-        const downPaymentCash = (price * downPercent) / 100;
-        const principal = price - downPaymentCash;
-        
-        // Mortgage formula calculation: M = P [ i(1+i)^n ] / [ (1+i)^n - 1 ]
-        const monthlyInterestRate = (ratePercent / 100) / 12;
-        const totalPayments = years * 12;
-
-        let monthlyPayment = 0;
-        if (monthlyInterestRate === 0) {
-            monthlyPayment = principal / totalPayments;
+    // Mobile menu drawer
+    function toggleMobileMenu() {
+        const panel = document.getElementById('mobile-menu');
+        const icon = document.getElementById('menu-icon');
+        if (panel.classList.contains('hidden')) {
+            panel.classList.remove('hidden');
+            icon.className = "fa-solid fa-xmark";
         } else {
-            monthlyPayment = (principal * monthlyInterestRate * Math.pow(1 + monthlyInterestRate, totalPayments)) / 
-                             (Math.pow(1 + monthlyInterestRate, totalPayments) - 1);
+            panel.classList.add('hidden');
+            icon.className = "fa-solid fa-bars-staggered";
         }
-
-        // Display outcomes
-        document.getElementById('calc-monthly-val').innerText = '€' + Math.round(monthlyPayment).toLocaleString();
-        document.getElementById('val-principal').innerText = '€' + Math.round(principal).toLocaleString();
-        document.getElementById('val-downpayment-cash').innerText = '€' + Math.round(downPaymentCash).toLocaleString();
-    }
-
-    // Dynamic direct property Inquiry Connector to WhatsApp
-    function openDetailsInquiry(id) {
-        const property = propertiesData.find(p => p.id === id);
-        if (!property) return;
-
-        const title = currentLang === 'en' ? property.title_en : property.title_al;
-        
-        // Pre-fill the customized WhatsApp draft form
-        document.getElementById('form-field-action').value = property.offer === 'Sale' ? 'Buy a luxury property' : 'Rent a modern apartment';
-        document.getElementById('form-field-location').value = property.location;
-        document.getElementById('form-field-budget').value = `€${property.price.toLocaleString()}`;
-        
-        const customMessageEn = `Hi, I am interested in viewing your listing: "${title}" located in ${property.locationFull}. Please send details!`;
-        const customMessageAl = `Përshëndetje! Jam i interesuar të vizitoj pronën tuaj: "${title}" te ${property.locationFull}. Ju lutem më dërgoni detaje!`;
-        document.getElementById('form-field-message').value = currentLang === 'en' ? customMessageEn : customMessageAl;
-
-        // Smooth scroll straight into contact form
-        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // Apply for finance quick click
-    function applyForPropertyWithFinance() {
-        const price = document.getElementById('calc-price').value;
-        const term = document.getElementById('calc-term').value;
-        const monthly = document.getElementById('calc-monthly-val').innerText;
-
-        document.getElementById('form-field-action').value = 'Buy a luxury property';
-        document.getElementById('form-field-budget').value = `€${parseInt(price).toLocaleString()}`;
-        
-        const financeMsgEn = `Hi, I used your website calculator for a budget of €${parseInt(price).toLocaleString()} over ${term} years (estimated monthly: ${monthly}). I would like to get pre-qualified!`;
-        const financeMsgAl = `Përshëndetje! Përdora kalkulatorin në faqen tuaj për një buxhet prej €${parseInt(price).toLocaleString()} për ${term} vjet (pagesa mujore: ${monthly}). Dëshiroj të filloj aplikimin për kredi.`;
-        
-        document.getElementById('form-field-message').value = currentLang === 'en' ? financeMsgEn : financeMsgAl;
-        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // Generate WhatsApp direct messaging link
-    function sendFormattedWhatsApp() {
-        const name = document.getElementById('form-field-name').value || "Client";
-        const action = document.getElementById('form-field-action').value;
-        const location = document.getElementById('form-field-location').value;
-        const budget = document.getElementById('form-field-budget').value || "Flexible";
-        const customMsg = document.getElementById('form-field-message').value || "";
-
-        // Formatted API WhatsApp Draft text
-        const textDraft = `*NEW WEBSITE LEAD - inHouse Real Estate*\n\n` + 
-                          `• *Name:* ${name}\n` +
-                          `• *Interest:* ${action}\n` +
-                          `• *Preferred Area:* ${location}\n` + 
-                          `• *Buxheti/Budget:* ${budget}\n\n` +
-                          `*Message:* ${customMsg}`;
-
-        const encodedText = encodeURIComponent(textDraft);
-        const whatsappUrl = `https://wa.me/355684007171?text=${encodedText}`;
-        
-        // Open safely in new tab
-        window.open(whatsappUrl, '_blank');
-    }
-
-    // Pitch Proposal Modal triggers
-    function openPitchModal() {
-        document.getElementById('pitch-modal').classList.remove('hidden');
-    }
-
-    function closePitchModal() {
-        document.getElementById('pitch-modal').classList.add('hidden');
-    }
-
-    // User/Agency clicks "Let's Discuss" to close developer deal
-    function submitClientInterest() {
-        const messageText = document.getElementById('proposal-custom-msg').value;
-        
-        // Custom WhatsApp redirection pointing directly to you (the developer!)
-        // They will chat with you directly about customizing this for them
-        const developerText = `*INHOUSE REAL ESTATE PROPOSAL REPLY*\n\n` +
-                              `"${messageText}"\n\n` +
-                              `Let's setup the domain and configure the logo/colors for inHouse Real Estate!`;
-
-        const encodedDevText = encodeURIComponent(developerText);
-        
-        // REDIRECT TO DEVELOPER WHATSAPP: You can replace this phone number with your own or open a contact draft!
-        // Using document.execCommand/alert fallbacks safely. Let's open a prompt for them to contact the creator.
-        alert("Awesome! Connecting you to your Web Developer to launch this website...");
-        window.open(`https://wa.me/?text=${encodedDevText}`, '_blank');
     }
 </script>
 </body>
